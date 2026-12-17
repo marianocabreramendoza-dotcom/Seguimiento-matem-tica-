@@ -13,7 +13,7 @@
 const ESTRUCTURA = {
   "1": {
     etiqueta: "1.º Año",
-    libro: "Think Mathematics G1",
+    libro: "New Syllabus Mathematics 1",
     unidades: [
       { id: "c1", nombre: "Primes, Highest Common Factor and Lowest Common Multiple" },
       { id: "c2", nombre: "Integers, Rational Numbers and Real Numbers" },
@@ -34,7 +34,7 @@ const ESTRUCTURA = {
   },
   "2": {
     etiqueta: "2.º Año",
-    libro: "Think Mathematics G2",
+    libro: "New Syllabus Mathematics 2",
     unidades: [
       { id: "c1", nombre: "Direct and Inverse Proportions" },
       { id: "c2", nombre: "Linear Graphs and Simultaneous Linear Equations" },
@@ -53,7 +53,7 @@ const ESTRUCTURA = {
   },
   "3": {
     etiqueta: "3.º Año",
-    libro: "Think Mathematics G3",
+    libro: "New Syllabus Mathematics 3",
     unidades: [
       { id: "c1", nombre: "Quadratic Equations and Functions" },
       { id: "c2", nombre: "Linear Inequalities" },
@@ -70,7 +70,7 @@ const ESTRUCTURA = {
   },
   "4": {
     etiqueta: "4.º Año",
-    libro: "Libro 4",
+    libro: "New Syllabus Mathematics 4",
     unidades: [
       { id: "c1", nombre: "Sets" },
       { id: "c2", nombre: "Probability of Combined Events" },
@@ -84,7 +84,7 @@ const ESTRUCTURA = {
   },
   "5": {
     etiqueta: "5.º Año",
-    libro: "Libro 5",
+    libro: "New Syllabus Additional Mathematics",
     unidades: [
       { id: "c1", nombre: "Simultaneous Equations, Polynomials and Partial Fractions" },
       { id: "c2", nombre: "Quadratic Equations, Inequalities and Modulus Functions" },
