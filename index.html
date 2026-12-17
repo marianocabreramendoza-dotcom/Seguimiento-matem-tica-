@@ -31,11 +31,6 @@
   <main id="panel" role="tabpanel">
     <div class="titulo-anio">
       <h2 id="libro"></h2>
-      <div class="vistas" id="vistas" aria-label="Sección">
-        <button type="button" data-vista="seguimiento">Seguimiento</button>
-        <button type="button" data-vista="programa">Programa</button>
-        <button type="button" data-vista="revisiones">Revisiones</button>
-      </div>
     </div>
 
     <div id="vista-seguimiento">
@@ -82,13 +77,19 @@
     <p id="vacio" class="vacio" hidden></p>
     </div>
 
-    <div id="vista-programa" hidden>
+    <section id="seccion-revisiones">
+      <h3 class="seccion">Revisiones</h3>
+      <div id="vista-revisiones"></div>
+    </section>
+
+    <section id="vista-programa">
+      <h3 class="seccion">Programa</h3>
       <input type="search" id="buscar-tema" placeholder="Buscar un capítulo o tema en los cinco años…" aria-label="Buscar capítulo o tema" autocomplete="off">
       <div id="resultados-tema" class="resultados" hidden></div>
       <div id="programa" class="programa"></div>
-    </div>
+    </section>
 
-    <div id="vista-revisiones" hidden></div>
+    
   </main>
 
   <div id="imprimible"></div>

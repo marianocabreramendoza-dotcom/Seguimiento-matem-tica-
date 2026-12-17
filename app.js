@@ -202,9 +202,27 @@ function avisar(mensaje, esError) {
   if (!esError) temporizador = setTimeout(() => { caja.hidden = true; }, 4000);
 }
 
+/* Vaciado solicitado el 17/12/2026: borra una sola vez los alumnos de todos
+   los años y sus resultados. Se guarda una copia por si hiciera falta. */
+function vaciarUnaVez() {
+  const marca = CLAVE + "-vaciado-2026-12-17";
+  const claves = [CLAVE, "year4-student-results", "student-rosters-v1"];
+  try {
+    if (localStorage.getItem(marca)) return;
+    claves.forEach((c) => {
+      const valor = localStorage.getItem(c);
+      if (valor) localStorage.setItem(c + "-copia-antes-de-vaciar", valor);
+      localStorage.removeItem(c);
+    });
+    localStorage.setItem(marca, "1");
+  } catch (error) {
+    /* sin acceso al almacenamiento: no hay datos que borrar */
+  }
+}
+
+vaciarUnaVez();
 let datos = cargar();
 let anioActual = "1";
-let vistaActual = "seguimiento";
 
 /* Devuelve el registro de una unidad sin modificar al alumno. */
 function registro(alumno, uid) {
@@ -233,26 +251,6 @@ function agregarSinRepetir(anio, alumnos) {
     if (!existe) { datos.anios[anio].push(al); agregados += 1; }
   });
   return agregados;
-}
-
-/* Trae una sola vez los alumnos cargados en el sitio anterior (mismo navegador). */
-function migrarListaAnterior() {
-  const marca = CLAVE + "-migrado";
-  try {
-    if (localStorage.getItem(marca)) return;
-    const previa = JSON.parse(localStorage.getItem("student-rosters-v1") || "{}");
-    Object.keys(ESTRUCTURA).forEach((anio) => {
-      const lista = previa["Year " + anio];
-      if (!Array.isArray(lista)) return;
-      agregarSinRepetir(anio, lista
-        .filter((s) => s && typeof s.id === "string" && typeof s.name === "string" && s.name.trim())
-        .map((s) => ({ id: s.id, nombre: s.name.trim(), obs: "", unidades: {} })));
-    });
-    guardar();
-    localStorage.setItem(marca, "1");
-  } catch (error) {
-    avisar("No se pudo traer la lista del sitio anterior.", true);
-  }
 }
 
 function leerRevisiones() {
@@ -411,13 +409,10 @@ function pintar() {
     crear("th", { className: "col-obs", textContent: "Observaciones", scope: "col" })
   ]));
 
-  document.querySelectorAll("#vistas button").forEach((b) =>
-    b.setAttribute("aria-pressed", b.dataset.vista === vistaActual));
-  ["seguimiento", "programa", "revisiones"].forEach((v) => { $("vista-" + v).hidden = v !== vistaActual; });
-
-  if (vistaActual === "programa") pintarPrograma();
-  else if (vistaActual === "revisiones") pintarRevisiones();
-  else { pintarCuerpo(); pintarMetricas(); }
+  pintarCuerpo();
+  pintarMetricas();
+  pintarRevisiones();
+  pintarPrograma();
 }
 
 /* ==================================================================
@@ -535,8 +530,6 @@ function iniciar() {
     $("nuevo").focus();
   });
 
-  document.querySelectorAll("#vistas button").forEach((b) =>
-    b.addEventListener("click", () => { vistaActual = b.dataset.vista; pintar(); }));
   iniciarPrograma();
 
   $("buscar").addEventListener("input", pintarCuerpo);
@@ -560,7 +553,6 @@ function iniciar() {
     pintar();
   });
 
-  migrarListaAnterior();
   pintar();
 }
 

@@ -268,3 +268,5 @@ footer { margin-top: 24px; color: var(--suave); font-size: 0.85rem; }
   #imprimible h1 { font-size: 1.4rem; }
   #imprimible .refuerzo { break-inside: avoid; }
 }
+
+.seccion { margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--texto); font-size: 1.25rem; font-weight: normal; }

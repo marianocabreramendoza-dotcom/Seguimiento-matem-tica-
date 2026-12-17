@@ -110,6 +110,7 @@ function filaRevision(alumno, revision, lista) {
     boton.setAttribute("aria-label", `${alumno.nombre}, pregunta ${numero}: ${estado}`);
     boton.addEventListener("click", () => {
       alternar(alumno.id, revision, q);
+      pintarCuerpo(); // actualiza el resumen del alumno en la tabla
       pintarRevisiones();
       [...document.querySelectorAll(".marca-pregunta")].find((b) => b.dataset.clave === boton.dataset.clave)?.focus();
     });
@@ -179,11 +180,11 @@ function panelProgreso(alumnos, revisiones, lista) {
 function pintarRevisiones() {
   const caja = $("vista-revisiones");
   const revisiones = revisionesDe(anioActual);
+  $("seccion-revisiones").hidden = !revisiones.length;
   const alumnos = [...datos.anios[anioActual]].sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
   if (!revisiones.length || !alumnos.length) {
     caja.replaceChildren(crear("p", { className: "vacio", textContent: !revisiones.length
-      ? "Todavía no hay revisiones cargadas para este año."
-      : "Agrega alumnos en Seguimiento para corregir las revisiones." }));
+      ? "" : "Agrega alumnos para corregir las revisiones." }));
     return;
   }
   const revision = revisiones.find((r) => r.id === revisionActual) || revisiones[0];
