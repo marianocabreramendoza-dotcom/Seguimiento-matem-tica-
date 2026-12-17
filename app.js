@@ -6,7 +6,7 @@
    - Cambia libremente "libro" y "nombre".
    - NO cambies el "id" de una unidad que ya tiene datos: las
      calificaciones se guardan asociadas a ese id.
-   - Para agregar una unidad, usa un id nuevo (por ejemplo "u8").
+   - Para agregar una unidad, usa un id nuevo (por ejemplo "c20").
      Puedes agregarla en cualquier posición de la lista.
    - Si quitas una unidad, deja de mostrarse (no reutilices su id).
    ================================================================== */
@@ -15,65 +15,93 @@ const ESTRUCTURA = {
     etiqueta: "1.º Año",
     libro: "Think Mathematics G1",
     unidades: [
-      { id: "u1", nombre: "Números naturales y operaciones" },
-      { id: "u2", nombre: "Divisibilidad" },
-      { id: "u3", nombre: "Números enteros" },
-      { id: "u4", nombre: "Fracciones y decimales" },
-      { id: "u5", nombre: "Razones y proporciones" },
-      { id: "u6", nombre: "Introducción al álgebra" },
-      { id: "u7", nombre: "Ángulos y figuras planas" }
+      { id: "c1", nombre: "Primes, Highest Common Factor and Lowest Common Multiple" },
+      { id: "c2", nombre: "Integers, Rational Numbers and Real Numbers" },
+      { id: "c3", nombre: "Approximation and Estimation" },
+      { id: "c4", nombre: "Basic Algebra and Algebraic Manipulation" },
+      { id: "c5", nombre: "Linear Equations and Simple Inequalities" },
+      { id: "c6", nombre: "Functions and Linear Graphs" },
+      { id: "c7", nombre: "Number Patterns" },
+      { id: "c8", nombre: "Percentage" },
+      { id: "c9", nombre: "Ratio, Rate and Speed" },
+      { id: "c10", nombre: "Basic Geometry" },
+      { id: "c11", nombre: "Triangles, Quadrilaterals and Polygons" },
+      { id: "c12", nombre: "Geometrical Constructions" },
+      { id: "c13", nombre: "Perimeter and Area of Plane Figures" },
+      { id: "c14", nombre: "Volume and Surface Area of Prisms and Cylinders" },
+      { id: "c15", nombre: "Statistical Data Handling" }
     ]
   },
   "2": {
     etiqueta: "2.º Año",
     libro: "Think Mathematics G2",
     unidades: [
-      { id: "u1", nombre: "Números racionales" },
-      { id: "u2", nombre: "Potencias y raíces" },
-      { id: "u3", nombre: "Expresiones algebraicas" },
-      { id: "u4", nombre: "Ecuaciones de primer grado" },
-      { id: "u5", nombre: "Porcentajes y proporcionalidad" },
-      { id: "u6", nombre: "Triángulos y congruencia" },
-      { id: "u7", nombre: "Estadística descriptiva" }
+      { id: "c1", nombre: "Direct and Inverse Proportions" },
+      { id: "c2", nombre: "Linear Graphs and Simultaneous Linear Equations" },
+      { id: "c3", nombre: "Expansion and Factorisation of Quadratic Expressions" },
+      { id: "c4", nombre: "Further Expansion and Factorisation of Algebraic Expressions" },
+      { id: "c5", nombre: "Quadratic Equations and Graphs" },
+      { id: "c6", nombre: "Algebraic Fractions and Formulae" },
+      { id: "c7", nombre: "Congruence and Similarity" },
+      { id: "c8", nombre: "Pythagoras' Theorem" },
+      { id: "c9", nombre: "Trigonometric Ratios" },
+      { id: "c10", nombre: "Volume and Surface Area of Pyramids, Cones and Spheres" },
+      { id: "c11", nombre: "Probability of Single Events" },
+      { id: "c12", nombre: "Statistical Diagrams" },
+      { id: "c13", nombre: "Averages of Statistical Data" }
     ]
   },
   "3": {
     etiqueta: "3.º Año",
     libro: "Think Mathematics G3",
     unidades: [
-      { id: "u1", nombre: "Números reales" },
-      { id: "u2", nombre: "Productos notables y factorización" },
-      { id: "u3", nombre: "Sistemas de ecuaciones" },
-      { id: "u4", nombre: "Función lineal" },
-      { id: "u5", nombre: "Teorema de Pitágoras" },
-      { id: "u6", nombre: "Semejanza" },
-      { id: "u7", nombre: "Probabilidad" }
+      { id: "c1", nombre: "Quadratic Equations and Functions" },
+      { id: "c2", nombre: "Linear Inequalities" },
+      { id: "c3", nombre: "Indices and Standard Form" },
+      { id: "c4", nombre: "Coordinate Geometry" },
+      { id: "c5", nombre: "Graphs of Functions and Graphical Solution" },
+      { id: "c6", nombre: "Further Trigonometry" },
+      { id: "c7", nombre: "Applications of Trigonometry" },
+      { id: "c8", nombre: "Arc Length, Area of Sector and Radian Measure" },
+      { id: "c9", nombre: "Congruence and Similarity Tests" },
+      { id: "c10", nombre: "Area and Volume of Similar Figures and Solids" },
+      { id: "c11", nombre: "Geometrical Properties of Circles" }
     ]
   },
   "4": {
     etiqueta: "4.º Año",
     libro: "Libro 4",
     unidades: [
-      { id: "u1", nombre: "Ecuaciones cuadráticas" },
-      { id: "u2", nombre: "Funciones cuadráticas" },
-      { id: "u3", nombre: "Polinomios" },
-      { id: "u4", nombre: "Exponenciales y logaritmos" },
-      { id: "u5", nombre: "Trigonometría" },
-      { id: "u6", nombre: "Geometría analítica" },
-      { id: "u7", nombre: "Combinatoria" }
+      { id: "c1", nombre: "Sets" },
+      { id: "c2", nombre: "Probability of Combined Events" },
+      { id: "c3", nombre: "Statistical Data Analysis" },
+      { id: "c4", nombre: "Matrices" },
+      { id: "c5", nombre: "Vectors" },
+      { id: "c6", nombre: "Revision: Numbers and Algebra" },
+      { id: "c7", nombre: "Revision: Geometry and Measurement" },
+      { id: "c8", nombre: "Revision: Probability and Statistics" }
     ]
   },
   "5": {
     etiqueta: "5.º Año",
     libro: "Libro 5",
     unidades: [
-      { id: "u1", nombre: "Funciones y sus gráficas" },
-      { id: "u2", nombre: "Sucesiones y series" },
-      { id: "u3", nombre: "Límites y continuidad" },
-      { id: "u4", nombre: "Derivadas" },
-      { id: "u5", nombre: "Aplicaciones de la derivada" },
-      { id: "u6", nombre: "Introducción a la integral" },
-      { id: "u7", nombre: "Probabilidad y estadística" }
+      { id: "c1", nombre: "Simultaneous Equations, Polynomials and Partial Fractions" },
+      { id: "c2", nombre: "Quadratic Equations, Inequalities and Modulus Functions" },
+      { id: "c3", nombre: "Binomial Theorem" },
+      { id: "c4", nombre: "Indices, Surds and Logarithms" },
+      { id: "c5", nombre: "Coordinate Geometry" },
+      { id: "c6", nombre: "Further Coordinate Geometry" },
+      { id: "c7", nombre: "Linear Law ★" },
+      { id: "c8", nombre: "Trigonometric Functions and Equations" },
+      { id: "c9", nombre: "Trigonometric Identities and Formulae" },
+      { id: "c10", nombre: "Proofs in Plane Geometry ★" },
+      { id: "c11", nombre: "Differentiation and its Applications" },
+      { id: "c12", nombre: "Further Applications of Differentiation" },
+      { id: "c13", nombre: "Differentiation of Trigonometric, Logarithmic & Exponential Functions and their Applications ★" },
+      { id: "c14", nombre: "Integration" },
+      { id: "c15", nombre: "Applications of Integration" },
+      { id: "c16", nombre: "Kinematics ★" }
     ]
   }
 };

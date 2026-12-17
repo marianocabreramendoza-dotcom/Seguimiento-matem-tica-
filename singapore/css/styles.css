@@ -1822,8 +1822,8 @@ body.student-tracker-page {
       grid-column: 2;
       width: 46px;
       height: 46px;
-      border-radius: 12px;
-      object-fit: cover;
+      border-radius: 0;
+      object-fit: contain;
     }
 
     main {

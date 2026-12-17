@@ -52,6 +52,8 @@ button.principal { background: var(--texto); border-color: var(--texto); color: 
   align-items: flex-end;
   gap: 16px;
 }
+.marca { display: flex; align-items: center; gap: 14px; }
+.escudo { width: 68px; height: auto; mix-blend-mode: multiply; }
 .cabecera p { margin: 0; color: var(--suave); }
 .respaldo { display: flex; flex-wrap: wrap; gap: 8px; }
 
