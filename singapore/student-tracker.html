@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Seguimiento de alumnos de Year 4">
+  <title>Year 4 - Lista de alumnos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="student-tracker-page">
+  <header>
+    <h1>Year 4 · Lista de alumnos</h1>
+    <a class="student-tracker-back" href="index.html">← Volver a los cursos</a>
+    <a class="student-tracker-back" href="../index.html">Seguimiento general</a>
+  </header>
+
+  <main>
+    <section class="student-tracker" aria-label="Seguimiento de alumnos de Year 4">
+      <div class="student-tracker-content">
+        <section class="revision-tracking" aria-labelledby="titulo-revision-tracking">
+          <h3 id="titulo-revision-tracking">Seguimiento por revisión</h3>
+          <p>Haz clic en cada revisión para ver los puntajes de los alumnos.</p>
+          <div id="revision-tracking-list"></div>
+        </section>
+
+        <section class="individual-progress" aria-labelledby="titulo-progreso">
+          <h3 id="titulo-progreso">Desarrollo individual</h3>
+          <div class="student-chart-controls">
+            <label for="student-select">Alumno</label>
+            <select id="student-select"></select>
+            <button type="button" id="student-prev">Anterior</button>
+            <button type="button" id="student-next">Siguiente</button>
+            <label>
+              <input type="checkbox" id="student-average" checked>
+              Mostrar promedio del curso
+            </label>
+          </div>
+          <div class="tracker-summary-cards" id="student-summary-cards"></div>
+          <div class="tracker-charts">
+            <div class="chart-panel">
+              <h3>Puntos acumulados</h3>
+              <canvas id="student-line-chart"></canvas>
+            </div>
+            <div class="chart-panel">
+              <h3>Revisión completa (1 = sí, 0 = no)</h3>
+              <canvas id="student-bar-chart"></canvas>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

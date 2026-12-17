@@ -90,6 +90,7 @@ const ESTADOS = [
    DATOS Y PERSISTENCIA
    ================================================================== */
 const CLAVE = "seguimiento-matematica-v1";
+const CLAVE_REVISIONES = "year4-student-results"; // puntajes de Revision 6A-6D
 const $ = (id) => document.getElementById(id);
 const esObjeto = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
 const nombreEstado = (id) => ESTADOS.find((e) => e.id === id).nombre;
@@ -192,6 +193,46 @@ function aprobadas(alumno, anio) {
 
 function tieneEstado(alumno, anio, estado) {
   return ESTRUCTURA[anio].unidades.some((u) => registro(alumno, u.id).estado === estado);
+}
+
+/* Suma alumnos a los actuales sin borrar ni repetir ninguno. */
+function agregarSinRepetir(anio, alumnos) {
+  let agregados = 0;
+  alumnos.forEach((al) => {
+    const existe = datos.anios[anio].some((a) =>
+      a.id === al.id || simplificar(a.nombre) === simplificar(al.nombre));
+    if (!existe) { datos.anios[anio].push(al); agregados += 1; }
+  });
+  return agregados;
+}
+
+/* Trae una sola vez los alumnos cargados en el sitio anterior (mismo navegador). */
+function migrarListaAnterior() {
+  const marca = CLAVE + "-migrado";
+  try {
+    if (localStorage.getItem(marca)) return;
+    const previa = JSON.parse(localStorage.getItem("student-rosters-v1") || "{}");
+    Object.keys(ESTRUCTURA).forEach((anio) => {
+      const lista = previa["Year " + anio];
+      if (!Array.isArray(lista)) return;
+      agregarSinRepetir(anio, lista
+        .filter((s) => s && typeof s.id === "string" && typeof s.name === "string" && s.name.trim())
+        .map((s) => ({ id: s.id, nombre: s.name.trim(), obs: "", unidades: {} })));
+    });
+    guardar();
+    localStorage.setItem(marca, "1");
+  } catch (error) {
+    avisar("No se pudo traer la lista del sitio anterior.", true);
+  }
+}
+
+function leerRevisiones() {
+  try {
+    const lista = JSON.parse(localStorage.getItem(CLAVE_REVISIONES) || "[]");
+    return Array.isArray(lista) ? lista : [];
+  } catch (error) {
+    return [];
+  }
 }
 
 /* ==================================================================
@@ -382,10 +423,22 @@ function generarCSV() {
 
 async function importar(archivo) {
   try {
-    const nuevos = normalizar(JSON.parse(await archivo.text()));
+    const crudo = JSON.parse(await archivo.text());
+    const nuevos = normalizar(crudo);
+    // Un archivo marcado como "soloLista" agrega alumnos sin reemplazar nada.
+    if (crudo.soloLista) {
+      const total = Object.keys(nuevos.anios).reduce((s, a) => s + agregarSinRepetir(a, nuevos.anios[a]), 0);
+      guardar();
+      pintar();
+      avisar(`Se agregaron ${total} alumno(s).`);
+      return;
+    }
     const contar = (d) => Object.values(d.anios).reduce((s, l) => s + l.length, 0);
     if (!confirm(`El respaldo tiene ${contar(nuevos)} alumno(s). Reemplazará los ${contar(datos)} actuales. ¿Continuar?`)) return;
     datos = nuevos;
+    if (Array.isArray(crudo.revisiones)) {
+      localStorage.setItem(CLAVE_REVISIONES, JSON.stringify(crudo.revisiones));
+    }
     $("aviso").hidden = true;
     guardar();
     pintar();
@@ -448,7 +501,7 @@ function iniciar() {
   $("filtro").addEventListener("change", pintarCuerpo);
 
   $("btn-json").addEventListener("click", () =>
-    descargar(`matematica-respaldo-${hoy()}.json`, JSON.stringify(datos, null, 2), "application/json"));
+    descargar(`matematica-respaldo-${hoy()}.json`, JSON.stringify({ ...datos, revisiones: leerRevisiones() }, null, 2), "application/json"));
   $("btn-csv").addEventListener("click", () =>
     descargar(`matematica-${hoy()}.csv`, generarCSV(), "text/csv;charset=utf-8"));
   $("btn-importar").addEventListener("click", () => $("archivo").click());
@@ -465,6 +518,7 @@ function iniciar() {
     pintar();
   });
 
+  migrarListaAnterior();
   pintar();
 }
 

@@ -65,6 +65,8 @@ button.principal { background: var(--texto); border-color: var(--texto); color: 
 }
 .aviso.error { border-left-color: var(--alerta-texto); background: var(--alerta-fondo); }
 
+.enlace { align-self: center; margin-right: 8px; font-family: var(--sans); font-size: 0.9rem; color: var(--texto); }
+
 /* ===== Pestañas ===== */
 .pestanas {
   display: flex;
