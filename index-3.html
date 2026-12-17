@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Seguimiento académico · Matemática</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div>
+      <h1>Matemática</h1>
+      <p>Seguimiento académico de alumnos</p>
+    </div>
+    <div class="respaldo">
+      <button type="button" id="btn-json">Exportar JSON</button>
+      <button type="button" id="btn-csv">Exportar CSV</button>
+      <button type="button" id="btn-importar">Importar JSON</button>
+      <input type="file" id="archivo" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <p id="aviso" class="aviso" role="status" hidden></p>
+
+  <nav class="pestanas" id="pestanas" role="tablist" aria-label="Años"></nav>
+
+  <main id="panel" role="tabpanel">
+    <h2 id="libro"></h2>
+
+    <section class="metricas" aria-label="Resumen del curso">
+      <div class="metrica">
+        <span class="valor" id="m-avance">0%</span>
+        <span class="etiqueta">Avance del curso</span>
+        <div class="barra"><div id="m-barra"></div></div>
+      </div>
+      <div class="metrica">
+        <span class="valor" id="m-alumnos">0</span>
+        <span class="etiqueta">Alumnos</span>
+      </div>
+      <div class="metrica" id="caja-apoyo">
+        <span class="valor" id="m-apoyo">0</span>
+        <span class="etiqueta">Requieren apoyo</span>
+      </div>
+      <div class="metrica">
+        <span class="valor" id="m-promedio">—</span>
+        <span class="etiqueta">Promedio de calificaciones</span>
+      </div>
+    </section>
+
+    <section class="herramientas">
+      <form id="form-alumno">
+        <input type="text" id="nuevo" placeholder="Nombre y apellido" maxlength="80" autocomplete="off" aria-label="Nombre del nuevo alumno" required>
+        <button type="submit" class="principal">Agregar alumno</button>
+      </form>
+      <div class="filtros">
+        <input type="search" id="buscar" placeholder="Buscar alumno…" aria-label="Buscar alumno por nombre">
+        <select id="filtro" aria-label="Filtrar por estado"></select>
+      </div>
+    </section>
+
+    <p class="leyenda" id="leyenda"></p>
+
+    <div class="contenedor-tabla">
+      <table>
+        <thead id="encabezado"></thead>
+        <tbody id="cuerpo"></tbody>
+      </table>
+    </div>
+    <p id="vacio" class="vacio" hidden></p>
+  </main>
+
+  <footer>
+    Los datos se guardan solo en este navegador. Exporta un respaldo JSON con regularidad.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
