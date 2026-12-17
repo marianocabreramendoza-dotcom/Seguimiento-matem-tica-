@@ -102,6 +102,57 @@ function formularioExamen() {
   return form;
 }
 
+/* Carga rápida: una línea por alumno = número de lista (o nombre) y sus puntajes.
+   Se aceptan espacios, tabulaciones o ";" y coma decimal. "-" deja sin cargar. */
+function cargarTexto(examen, alumnos, texto) {
+  const n = examen.ejercicios.length;
+  const errores = [];
+  const pendientes = [];
+  let cargados = 0;
+  texto.split(/\r?\n/).forEach((linea, i) => {
+    if (!linea.trim()) return;
+    const fallar = (motivo) => { errores.push(`Línea ${i + 1}: ${motivo}`); pendientes.push(linea); };
+    const partes = linea.trim().split(/[\s;]+/);
+    if (partes.length < n + 1) return fallar(`faltan datos (número y ${n} puntajes).`);
+    const quien = simplificar(partes.slice(0, -n).join(" ").replace(/[:.)]+$/, ""));
+    let hallados;
+    if (/^\d+$/.test(quien)) hallados = alumnos[Number(quien) - 1] ? [alumnos[Number(quien) - 1]] : [];
+    else {
+      hallados = alumnos.filter((a) => simplificar(a.nombre) === quien);
+      if (!hallados.length) hallados = alumnos.filter((a) => simplificar(a.nombre).includes(quien));
+    }
+    if (hallados.length !== 1) return fallar(hallados.length ? "hay varios alumnos con ese nombre." : "no encuentro al alumno.");
+    const valores = partes.slice(-n).map((v) => (v === "-" ? null : Number(v.replace(",", "."))));
+    const mal = valores.findIndex((v, k) => v !== null && !(v >= 0 && v <= examen.ejercicios[k].max));
+    if (mal >= 0) return fallar(`puntaje no válido en el ejercicio ${mal + 1}.`);
+    const registro = examen.puntos[hallados[0].id] || (examen.puntos[hallados[0].id] = {});
+    valores.forEach((v, k) => { if (v !== null) registro[examen.ejercicios[k].id] = v; });
+    cargados += 1;
+  });
+  return { cargados, errores, pendientes };
+}
+
+function cargaRapida(examen, alumnos) {
+  const ejemplo = (k) => `${k} ` + examen.ejercicios.map((e) => numero(e.max)).join(" ");
+  const campo = crear("textarea", { rows: 6, placeholder: `${ejemplo(1)}\n${ejemplo(2)}` });
+  campo.setAttribute("aria-label", "Puntajes para carga rápida");
+  const boton = crear("button", { type: "button", className: "principal", textContent: "Cargar puntajes" });
+  boton.addEventListener("click", () => {
+    const r = cargarTexto(examen, alumnos, campo.value);
+    guardar();
+    pintarExamenes();
+    const caja = $("vista-examenes").querySelector(".carga-rapida");
+    caja.querySelector("textarea").value = r.pendientes.join("\n"); // quedan solo las líneas con error
+    caja.open = r.errores.length > 0;
+    avisar(`Se cargaron ${r.cargados} alumno(s). ${r.errores.join(" ")}`, r.errores.length > 0);
+  });
+  return crear("details", { className: "carga-rapida tarjeta" }, [
+    crear("summary", { textContent: "Carga rápida" }),
+    crear("p", { textContent: `Una línea por alumno: número de lista y ${examen.ejercicios.length} puntajes, separados por espacios.` }),
+    campo, boton
+  ]);
+}
+
 function grillaExamen(examen, alumnos) {
   const celdasPromedio = examen.ejercicios.map(() => crear("td"));
   const actualizarPromedios = () => examen.ejercicios.forEach((e, i) => {
@@ -153,7 +204,7 @@ function grillaExamen(examen, alumnos) {
     });
     actualizar();
     return crear("tr", {}, [crear("th", { className: "col-alumno", scope: "row" }, [
-      crear("span", { className: "nombre", textContent: alumno.nombre })]), ...celdas, total, flojos]);
+      crear("span", { className: "nombre", textContent: `${fila + 1}. ${alumno.nombre}` })]), ...celdas, total, flojos]);
   });
   actualizarPromedios();
 
@@ -204,6 +255,8 @@ function pintarExamenes() {
     pintarExamenes();
   });
   barra.append(selector, borrar);
-  caja.replaceChildren(barra, alumnos.length ? grillaExamen(examen, alumnos)
-    : crear("p", { className: "vacio", textContent: "Agrega alumnos para cargar puntajes." }));
+  if (!alumnos.length) {
+    return caja.replaceChildren(barra, crear("p", { className: "vacio", textContent: "Agrega alumnos para cargar puntajes." }));
+  }
+  caja.replaceChildren(barra, cargaRapida(examen, alumnos), grillaExamen(examen, alumnos));
 }

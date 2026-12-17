@@ -128,7 +128,7 @@ function datosVacios() {
   Object.keys(ESTRUCTURA).forEach((a) => { anios[a] = []; });
   const examenes = {};
   Object.keys(ESTRUCTURA).forEach((a) => { examenes[a] = []; });
-  return { version: 1, anios, examenes };
+  return { version: 1, anios, examenes, fijas: {} };
 }
 
 function nuevoId() {
@@ -168,6 +168,7 @@ function normalizar(crudo) {
       };
     });
   });
+  Object.keys(limpio.anios).forEach((anio) => { limpio.fijas[anio] = crudo.fijas?.[anio] === true; });
   Object.keys(limpio.examenes).forEach((anio) => {
     const lista = crudo.examenes?.[anio]; // los respaldos anteriores no lo tienen
     if (!Array.isArray(lista)) return;
@@ -372,7 +373,7 @@ function fila(alumno) {
   });
 
   const encabezado = crear("th", { className: "col-alumno", scope: "row" }, [
-    crear("span", { className: "nombre", textContent: alumno.nombre }), avance, eliminar
+    crear("span", { className: "nombre", textContent: alumno.nombre }), avance, ...(datos.fijas[anioActual] ? [] : [eliminar])
   ]);
 
   const obs = crear("textarea", { value: alumno.obs, placeholder: "Observaciones…", maxLength: 500 });
@@ -424,6 +425,11 @@ function pintar() {
     ])),
     crear("th", { className: "col-obs", textContent: "Observaciones", scope: "col" })
   ]));
+
+  const fija = Boolean(datos.fijas[anioActual]);
+  $("form-alumno").hidden = fija;
+  $("fijar").textContent = fija ? "Editar lista" : "Fijar lista";
+  $("fijar").hidden = !datos.anios[anioActual].length;
 
   pintarCuerpo();
   pintarMetricas();
@@ -550,6 +556,28 @@ function iniciar() {
   });
 
   iniciarPrograma();
+
+  // Pegar una lista (un alumno por línea) los agrega todos juntos
+  $("nuevo").addEventListener("paste", (e) => {
+    const lineas = e.clipboardData.getData("text").split(/\r?\n/)
+      .map((l) => l.trim().replace(/\s+/g, " ")).filter(Boolean);
+    if (lineas.length < 2) return;
+    e.preventDefault();
+    if (!confirm(`¿Agregar ${lineas.length} alumnos a ${ESTRUCTURA[anioActual].etiqueta}?`)) return;
+    const total = agregarSinRepetir(anioActual,
+      lineas.map((nombre) => ({ id: nuevoId(), nombre: nombre.slice(0, 80), obs: "", unidades: {} })));
+    guardar();
+    pintar();
+    avisar(`Se agregaron ${total} alumno(s).`);
+  });
+
+  $("fijar").addEventListener("click", () => {
+    const fija = Boolean(datos.fijas[anioActual]);
+    if (fija && !confirm("¿Desbloquear la lista para agregar o eliminar alumnos?")) return;
+    datos.fijas[anioActual] = !fija;
+    guardar();
+    pintar();
+  });
 
   $("buscar").addEventListener("input", pintarCuerpo);
   $("filtro").addEventListener("change", pintarCuerpo);
