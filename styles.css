@@ -245,3 +245,16 @@ footer { margin: 48px var(--margen) 32px; color: var(--suave); font-size: 0.8rem
   #imprimible h1 { font-size: 1.4rem; }
   #imprimible .refuerzo { break-inside: avoid; }
 }
+
+/* ===== Exámenes semanales ===== */
+.fila-campos { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.fila-campos select { max-width: 100%; }
+.tarjeta { padding: 20px; border-radius: 18px; background: var(--superficie); box-shadow: var(--sombra); }
+.tarjeta .fila-campos:last-child { margin: 0; }
+.ejercicio-nuevo { display: grid; grid-template-columns: 1fr 110px auto; gap: 8px; margin-bottom: 8px; }
+.ejercicio-nuevo input { min-width: 0; }
+.puntos { width: 76px; text-align: center; font-variant-numeric: tabular-nums; }
+.puntos.bajo, td.bajo { background: var(--alerta-fondo); color: var(--alerta-texto); }
+td.total { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.temas-flojos { min-width: 200px; text-align: left; font-size: 0.8rem; }
+tfoot th, tfoot td { font-weight: 600; border-bottom: 0; }

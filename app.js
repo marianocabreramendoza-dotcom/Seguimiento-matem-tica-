@@ -126,7 +126,9 @@ const nombreEstado = (id) => ESTADOS.find((e) => e.id === id).nombre;
 function datosVacios() {
   const anios = {};
   Object.keys(ESTRUCTURA).forEach((a) => { anios[a] = []; });
-  return { version: 1, anios };
+  const examenes = {};
+  Object.keys(ESTRUCTURA).forEach((a) => { examenes[a] = []; });
+  return { version: 1, anios, examenes };
 }
 
 function nuevoId() {
@@ -165,6 +167,19 @@ function normalizar(crudo) {
         unidades
       };
     });
+  });
+  Object.keys(limpio.examenes).forEach((anio) => {
+    const lista = crudo.examenes?.[anio]; // los respaldos anteriores no lo tienen
+    if (!Array.isArray(lista)) return;
+    limpio.examenes[anio] = lista.filter((ex) => esObjeto(ex) && typeof ex.id === "string" &&
+      typeof ex.fecha === "string" && Array.isArray(ex.ejercicios)).map((ex) => ({
+      id: ex.id,
+      unidad: String(ex.unidad),
+      fecha: ex.fecha,
+      ejercicios: ex.ejercicios.filter((e) => esObjeto(e) && typeof e.id === "string" &&
+        typeof e.tema === "string" && e.max > 0).map((e) => ({ id: e.id, tema: e.tema, max: Number(e.max) })),
+      puntos: esObjeto(ex.puntos) ? ex.puntos : {}
+    }));
   });
   return limpio;
 }
@@ -351,6 +366,7 @@ function fila(alumno) {
     if (!confirm(`¿Eliminar a ${alumno.nombre} y todos sus registros?`)) return;
     datos.anios[anioActual] = datos.anios[anioActual].filter((a) => a.id !== alumno.id);
     borrarResultados(alumno.id, anioActual);
+    datos.examenes[anioActual].forEach((ex) => { delete ex.puntos[alumno.id]; });
     guardar();
     pintar();
   });
@@ -411,6 +427,7 @@ function pintar() {
 
   pintarCuerpo();
   pintarMetricas();
+  pintarExamenes();
   pintarRevisiones();
   pintarPrograma();
 }
@@ -494,6 +511,8 @@ function iniciar() {
     b.setAttribute("aria-controls", "panel");
     b.addEventListener("click", () => {
       anioActual = anio;
+      examenAbierto = null;
+      creando = false;
       $("buscar").value = "";
       $("filtro").value = "";
       pintar();
