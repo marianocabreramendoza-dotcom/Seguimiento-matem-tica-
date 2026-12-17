@@ -214,3 +214,57 @@ footer { margin-top: 24px; color: var(--suave); font-size: 0.85rem; }
 .leyenda .estado-proceso { background: var(--proceso); }
 .leyenda .estado-aprobado { background: var(--ok-fondo); border-color: var(--ok-texto); color: var(--ok-texto); }
 .leyenda .estado-tutoria { background: var(--alerta-fondo); border-color: var(--alerta-texto); color: var(--alerta-texto); }
+
+/* ===== Secciones de cada año ===== */
+.titulo-anio { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 20px 0 16px; }
+.titulo-anio h2 { margin: 0; }
+.vistas { display: flex; flex-wrap: wrap; gap: 4px; }
+.vistas button[aria-pressed="true"] { background: var(--texto); border-color: var(--texto); color: #fff; }
+
+/* ===== Programa ===== */
+#buscar-tema { width: 100%; }
+.resultados { border: 1px solid var(--linea); background: var(--superficie); }
+.resultados button { display: flex; justify-content: space-between; gap: 12px; width: 100%; border: 0; text-align: left; }
+.resultados p { padding: 0 12px; }
+.resultados small { color: var(--suave); }
+.programa ol, .programa ul { padding-left: 22px; }
+.programa > ol { list-style: none; padding: 0; }
+.programa details.unit { margin-bottom: 6px; border: 1px solid var(--linea); background: var(--superficie); }
+.programa summary { padding: 10px 14px; cursor: pointer; }
+.programa details.unit > summary { font-size: 1.05rem; }
+.programa details.unit > ul { margin-top: 0; }
+.programa li { margin: 4px 0; }
+.programa .lesson, .programa .solution { border: 1px solid var(--linea); border-radius: 4px; margin: 6px 12px 6px 0; }
+.programa .lesson-content, .programa .solution-content { padding: 0 14px 10px; }
+.programa .practise-now { border-left: 3px solid var(--texto); padding-left: 12px; }
+.programa .revision-exercise, .programa .course-section-title { margin: 14px 0 8px; font-weight: bold; }
+.programa .triangle-diagram { display: block; width: 100%; max-width: 260px; }
+
+/* ===== Revisiones ===== */
+#vista-revisiones td { text-align: left; }
+.marcas { display: grid; grid-template-columns: repeat(10, 38px); gap: 4px; }
+.marca-pregunta { min-height: 36px; padding: 0; }
+.marca-pregunta.bien { background: var(--ok-fondo); border-color: var(--ok-texto); color: var(--ok-texto); }
+.marca-pregunta.mal { background: var(--alerta-fondo); border-color: var(--alerta-texto); color: var(--alerta-texto); font-weight: bold; }
+.col-refuerzo { min-width: 200px; max-width: 360px; font-family: var(--sans); font-size: 0.85rem; }
+.col-refuerzo summary { cursor: pointer; margin-bottom: 6px; }
+.refuerzo { border-top: 1px solid var(--linea); padding: 6px 0; }
+.refuerzo p { margin: 4px 0; }
+.progreso { margin-top: 24px; max-width: 640px; }
+.progreso h3 { font-weight: normal; }
+.progreso h4 { margin: 14px 0 4px; font-weight: normal; }
+.linea-barra { display: grid; grid-template-columns: 60px 1fr 46px; gap: 8px; align-items: center; font-family: var(--sans); font-size: 0.8rem; }
+.pista { height: 10px; background: var(--linea); }
+.pista div { height: 100%; }
+.pista .propio { background: var(--texto); }
+.pista .curso { background: #999; }
+@media (max-width: 900px) { .marcas { grid-template-columns: repeat(5, 38px); } }
+
+/* ===== Hoja personalizada (impresión / PDF) ===== */
+#imprimible { display: none; }
+@media print {
+  body:has(#imprimible:not(:empty)) > :not(#imprimible) { display: none; }
+  #imprimible:not(:empty) { display: block; }
+  #imprimible h1 { font-size: 1.4rem; }
+  #imprimible .refuerzo { break-inside: avoid; }
+}

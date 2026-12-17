@@ -204,6 +204,7 @@ function avisar(mensaje, esError) {
 
 let datos = cargar();
 let anioActual = "1";
+let vistaActual = "seguimiento";
 
 /* Devuelve el registro de una unidad sin modificar al alumno. */
 function registro(alumno, uid) {
@@ -295,7 +296,10 @@ function pintarMetricas() {
 }
 
 function textoAvance(alumno) {
-  return `${aprobadas(alumno, anioActual)} de ${ESTRUCTURA[anioActual].unidades.length} aprobadas`;
+  const revision = resumenRevisiones(alumno.id, anioActual);
+  const extra = revision.respondidas
+    ? ` · Revisiones ${revision.porcentaje}% (${revision.mal} por corregir)` : "";
+  return `${aprobadas(alumno, anioActual)} de ${ESTRUCTURA[anioActual].unidades.length} aprobadas` + extra;
 }
 
 function celdaUnidad(alumno, unidad, etiquetaAvance) {
@@ -348,6 +352,7 @@ function fila(alumno) {
   eliminar.addEventListener("click", () => {
     if (!confirm(`¿Eliminar a ${alumno.nombre} y todos sus registros?`)) return;
     datos.anios[anioActual] = datos.anios[anioActual].filter((a) => a.id !== alumno.id);
+    borrarResultados(alumno.id, anioActual);
     guardar();
     pintar();
   });
@@ -406,8 +411,13 @@ function pintar() {
     crear("th", { className: "col-obs", textContent: "Observaciones", scope: "col" })
   ]));
 
-  pintarCuerpo();
-  pintarMetricas();
+  document.querySelectorAll("#vistas button").forEach((b) =>
+    b.setAttribute("aria-pressed", b.dataset.vista === vistaActual));
+  ["seguimiento", "programa", "revisiones"].forEach((v) => { $("vista-" + v).hidden = v !== vistaActual; });
+
+  if (vistaActual === "programa") pintarPrograma();
+  else if (vistaActual === "revisiones") pintarRevisiones();
+  else { pintarCuerpo(); pintarMetricas(); }
 }
 
 /* ==================================================================
@@ -525,6 +535,10 @@ function iniciar() {
     $("nuevo").focus();
   });
 
+  document.querySelectorAll("#vistas button").forEach((b) =>
+    b.addEventListener("click", () => { vistaActual = b.dataset.vista; pintar(); }));
+  iniciarPrograma();
+
   $("buscar").addEventListener("input", pintarCuerpo);
   $("filtro").addEventListener("change", pintarCuerpo);
 
@@ -541,7 +555,7 @@ function iniciar() {
 
   // Si la página está abierta en dos pestañas, evita que una pise los cambios de la otra.
   window.addEventListener("storage", (e) => {
-    if (e.key !== CLAVE) return;
+    if (e.key !== CLAVE && e.key !== CLAVE_REVISIONES) return;
     datos = cargar();
     pintar();
   });
@@ -550,4 +564,4 @@ function iniciar() {
   pintar();
 }
 
-iniciar();
+document.addEventListener("DOMContentLoaded", iniciar);

@@ -17,7 +17,6 @@
       </div>
     </div>
     <div class="respaldo">
-      <a class="enlace" href="singapore/index.html">Cursos Singapore Math →</a>
       <button type="button" id="btn-json">Exportar JSON</button>
       <button type="button" id="btn-csv">Exportar CSV</button>
       <button type="button" id="btn-importar">Importar JSON</button>
@@ -30,7 +29,16 @@
   <nav class="pestanas" id="pestanas" role="tablist" aria-label="Años"></nav>
 
   <main id="panel" role="tabpanel">
-    <h2 id="libro"></h2>
+    <div class="titulo-anio">
+      <h2 id="libro"></h2>
+      <div class="vistas" id="vistas" aria-label="Sección">
+        <button type="button" data-vista="seguimiento">Seguimiento</button>
+        <button type="button" data-vista="programa">Programa</button>
+        <button type="button" data-vista="revisiones">Revisiones</button>
+      </div>
+    </div>
+
+    <div id="vista-seguimiento">
 
     <section class="metricas" aria-label="Resumen del curso">
       <div class="metrica">
@@ -72,12 +80,1556 @@
       </table>
     </div>
     <p id="vacio" class="vacio" hidden></p>
+    </div>
+
+    <div id="vista-programa" hidden>
+      <input type="search" id="buscar-tema" placeholder="Buscar un capítulo o tema en los cinco años…" aria-label="Buscar capítulo o tema" autocomplete="off">
+      <div id="resultados-tema" class="resultados" hidden></div>
+      <div id="programa" class="programa"></div>
+    </div>
+
+    <div id="vista-revisiones" hidden></div>
   </main>
+
+  <div id="imprimible"></div>
 
   <footer>
     Los datos se guardan solo en este navegador. Exporta un respaldo JSON con regularidad.
   </footer>
 
+    <template id="programa-1">
+<ol>
+<li>
+<details class="unit">
+<summary>Chapter 1: Primes, Highest Common Factor and Lowest Common Multiple</summary>
+<ul>
+<li>1.1 Prime Numbers</li>
+<li>1.2 Square Roots and Cube Roots</li>
+<li>1.3 Highest Common Factor and Lowest Common Multiple</li>
+<li>Summary</li>
+<li>Review Exercise 1</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 2: Integers, Rational Numbers and Real Numbers</summary>
+<ul>
+<li>2.1 Negative Numbers</li>
+<li>2.2 Addition and Subtraction involving Negative Numbers</li>
+<li>2.3 Multiplication and Division involving Negative Numbers</li>
+<li>2.4 Rational Numbers and Real Numbers</li>
+<li>Summary</li>
+<li>Review Exercise 2</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 3: Approximation and Estimation</summary>
+<ul>
+<li>3.1 Approximation</li>
+<li>3.2 Significant Figures</li>
+<li>3.3 Rounding and Truncation Errors</li>
+<li>3.4 Estimation</li>
+<li>Summary</li>
+<li>Review Exercise 3</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 4: Basic Algebra and Algebraic Manipulation</summary>
+<ul>
+<li>4.1 Fundamental Algebra</li>
+<li>4.2 Expansion and Simplification of Linear Expressions</li>
+<li>4.3 Simplification of Linear Expressions with Fractional Coefficients</li>
+<li>4.4 Factorisation</li>
+<li>Summary</li>
+<li>Review Exercise 4</li>
+</ul>
+</details>
+</li>
+<li class="revision-exercise">Revision Exercise A</li>
+<li>
+<details class="unit">
+<summary>Chapter 5: Linear Equations and Simple Inequalities</summary>
+<ul>
+<li>5.1 Linear Equations</li>
+<li>5.2 Formulae</li>
+<li>5.3 Applications of Linear Equations in Real-World Contexts</li>
+<li>5.4 Simple Inequalities</li>
+<li>Summary</li>
+<li>Review Exercise 5</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 6: Functions and Linear Graphs</summary>
+<ul>
+<li>6.1 Cartesian Coordinates</li>
+<li>6.2 Functions</li>
+<li>6.3 Graphs of Linear Functions</li>
+<li>6.4 Gradient of a Straight Line</li>
+<li>6.5 Applications of Linear Graphs in Real-World Contexts</li>
+<li>Summary</li>
+<li>Review Exercise 6</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 7: Number Patterns</summary>
+<ul>
+<li>7.1 Number Sequences</li>
+<li>7.2 General Term of a Number Sequence</li>
+<li>7.3 Number Patterns</li>
+<li>7.4 Number Patterns in Real-World Contexts</li>
+<li>Summary</li>
+<li>Review Exercise 7</li>
+</ul>
+</details>
+</li>
+<li class="revision-exercise">Revision Exercise B</li>
+<li>
+<details class="unit">
+<summary>Chapter 8: Percentage</summary>
+<ul>
+<li>8.1 Introduction to Percentage</li>
+<li>8.2 Percentage Change and Reverse Percentage</li>
+<li>8.3 Percentage in Practical Situations</li>
+<li>Summary</li>
+<li>Review Exercise 8</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 9: Ratio, Rate and Speed</summary>
+<ul>
+<li>9.1 Ratio</li>
+<li>9.2 Rate</li>
+<li>9.3 Speed</li>
+<li>Summary</li>
+<li>Review Exercise 9</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 10: Basic Geometry</summary>
+<ul>
+<li>10.1 Points, Lines and Planes</li>
+<li>10.2 Angles</li>
+<li>10.3 Angles Formed by Two Parallel Lines and a Transversal</li>
+<li>Summary</li>
+<li>Review Exercise 10</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 11: Triangles, Quadrilaterals and Polygons</summary>
+<ul>
+<li>11.1 Triangles</li>
+<li>11.2 Quadrilaterals</li>
+<li>11.3 Polygons</li>
+<li>Summary</li>
+<li>Review Exercise 11</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 12: Geometrical Constructions</summary>
+<ul>
+<li>12.1 Introduction to Geometrical Constructions</li>
+<li>12.2 Perpendicular Bisectors and Angle Bisectors</li>
+<li>12.3 Construction of Triangles</li>
+<li>12.4 Construction of Quadrilaterals</li>
+<li>Summary</li>
+<li>Review Exercise 12</li>
+</ul>
+</details>
+</li>
+<li class="revision-exercise">Revision Exercise C</li>
+<li>
+<details class="unit">
+<summary>Chapter 13: Perimeter and Area of Plane Figures</summary>
+<ul>
+<li>13.1 Conversion of Units</li>
+<li>13.2 Perimeter and Area of Basic Plane Figures</li>
+<li>13.3 Perimeter and Area of Parallelograms</li>
+<li>13.4 Perimeter and Area of Trapeziums</li>
+<li>Summary</li>
+<li>Review Exercise 13</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 14: Volume and Surface Area of Prisms and Cylinders</summary>
+<ul>
+<li>14.1 Conversion of Units</li>
+<li>14.2 Nets</li>
+<li>14.3 Volume and Surface Area of Cubes and Cuboids</li>
+<li>14.4 Volume and Surface Area of Prisms</li>
+<li>14.5 Volume and Surface Area of Cylinders</li>
+<li>14.6 Volume and Surface Area of Composite Solids</li>
+<li>Summary</li>
+<li>Review Exercise 14</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 15: Statistical Data Handling</summary>
+<ul>
+<li>15.1 Introduction to Statistics</li>
+<li>15.2 Pictograms and Bar Graphs</li>
+<li>15.3 Pie Charts</li>
+<li>15.4 Line Graphs</li>
+<li>15.5 Statistics in Real-World Contexts</li>
+<li>15.6 Evaluation of Statistics</li>
+<li>Summary</li>
+<li>Review Exercise 15</li>
+</ul>
+</details>
+</li>
+</ol>
+  </template>
+  <template id="programa-2">
+<ol>
+<li>
+<details class="unit">
+<summary>Chapter 1: Direct and Inverse Proportions</summary>
+<ul>
+<li>1.1 Direct Proportion</li>
+<li>1.2 Algebraic and Graphical Representations of Direct Proportion</li>
+<li>1.3 Other Forms of Direct Proportion</li>
+<li>1.4 Inverse Proportion</li>
+<li>1.5 Algebraic and Graphical Representations of Inverse Proportion</li>
+<li>1.6 Other Forms of Inverse Proportion</li>
+<li>Summary</li>
+<li>Review Exercise 1</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 2: Linear Graphs and Simultaneous Linear Equations</summary>
+<ul>
+<li>2.1 Horizontal and Vertical Lines</li>
+<li>2.2 Graphs of Linear Equations in the form <em>a</em>x + <em>b</em>y = <em>k</em></li>
+<li>2.3 Solving Simultaneous Linear Equations Using Graphical Method</li>
+<li>2.4 Solving Simultaneous Linear Equations Using Algebraic Methods</li>
+<li>2.5 Applications of Simultaneous Equations in Real-World Contexts</li>
+<li>Summary</li>
+<li>Review Exercise 2</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 3: Expansion and Factorisation of Quadratic Expressions</summary>
+<ul>
+<li class="lesson">
+<details class="lesson" open="">
+<summary>3.1 Quadratic Expressions</summary>
+<div class="lesson-content">
+<section>
+<h3>Worked Example 1</h3>
+<p><em>Expanding and Simplifying Simple Quadratic Expressions</em></p>
+<p>Expand and/or simplify each of the following expressions.</p>
+<ol type="a">
+<li>3x² + 4x − x² − x</li>
+<li>2x² − 5x + 7 + (−4x²) − (−2x) − 3</li>
+<li>5x² + 6x + 1 − (4x² − 5x + 1)</li>
+<li>−(1 − x²) + 2(4x² − 3)</li>
+</ol>
+<details class="solution">
+<summary>Ver solución</summary>
+<div class="solution-content">
+<h4>Solution</h4>
+<p><strong>(a)</strong> 3x² + 4x − x² − x = 3x² − x² + 4x − x <em>(group like terms)</em><br/>
+                            = 2x² + 3x</p>
+<p><strong>(b)</strong> 2x² − 5x + 7 <strong>+ (−4x²) − (−2x)</strong> − 3 = 2x² − 5x + 7 − 4x² + 2x − 3<br/>
+                            = 2x² − 4x² − 5x + 2x + 7 − 3 <em>(group like terms)</em><br/>
+                            = −2x² − 3x + 4</p>
+<p><strong>(c)</strong> 5x² + 6x + 1 <strong>− (4x² − 5x + 1)</strong> = 5x² + 6x + 1 − 4x² + 5x − 1 <em>(simplify to get negative of expression)</em><br/>
+                            = 5x² − 4x² + 6x + 5x + 1 − 1 <em>(group like terms)</em><br/>
+                            = x² + 11x</p>
+<p><strong>(d)</strong> <strong>−(1 − x²)</strong> + 2(4x² − 3) = −1 + x² + 8x² − 6 <em>(simplify to get negative of expression; '2 groups of (4x² − 3)')</em><br/>
+                            = x² + 8x² − 1 − 6 <em>(group like terms)</em><br/>
+                            = 9x² − 7</p>
+</div>
+</details>
+</section>
+<section class="practise-now">
+<h3>PRACTISE NOW 1</h3>
+<p>Expand and/or simplify each of the following expressions.</p>
+<ol type="a">
+<li>7x² − 4x + 6x² − x</li>
+<li>−(−5x²) + 3x + (−6) + 2(3x² − 8x + 4)</li>
+<li>4x² − 1 − (7x² + 13x − 2)</li>
+<li>−(3x² + 5x − 8) + x² + 6x + 5</li>
+</ol>
+<p><strong>SIMILAR QUESTIONS:</strong> Exercise 3A Questions 1(a)–(d)</p>
+</section>
+<section>
+<h3>Worked Example 2</h3>
+<p><em>Expanding Linear and Quadratic Expressions of the Form a(b + c)</em></p>
+<p>Expand each of the following expressions.</p>
+<ol type="a">
+<li>2(x − 2)</li>
+<li>−2(3 + 4x)</li>
+<li>2x(x + 5)</li>
+<li>−3x(3 − 4x)</li>
+</ol>
+<details class="solution">
+<summary>Ver solución</summary>
+<div class="solution-content">
+<h4>Solution</h4>
+<p><strong>(a)</strong> 2(x − 2) = 2x − 4 <em>(Distributive Law; '2 groups of (x − 2)')</em></p>
+<p><strong>(b)</strong> −2(3 + 4x) = −6 − 8x <em>(Distributive Law; 'the negative of 2 groups of (3 + 4x)')</em></p>
+<p><strong>(c)</strong> 2x(x + 5) = 2x² + 10x <em>(Distributive Law)</em></p>
+<p><strong>(d)</strong> −3x(3 − 4x) = −9x + 12x² <em>(Distributive Law)</em></p>
+</div>
+</details>
+</section>
+<section class="practise-now">
+<h3>PRACTISE NOW 2</h3>
+<p>Expand each of the following expressions.</p>
+<ol type="a">
+<li>3(4x + 1)</li>
+<li>7(5x − 2)</li>
+<li>5x(2x − 3)</li>
+<li>−2x(8x − 3)</li>
+</ol>
+</section>
+<section>
+<h3>Worked Example 3</h3>
+<p><em>Expanding and Simplifying Linear and Quadratic Expressions of the Form a(b + c)</em></p>
+<p>Expand and simplify each of the following expressions.</p>
+<ol type="a">
+<li>2(2x + 3) − 2(x − 5)</li>
+<li>x(2x + 1) + 2x(x + 4)</li>
+</ol>
+<details class="solution">
+<summary>Ver solución</summary>
+<div class="solution-content">
+<h4>Solution</h4>
+<p><strong>(a)</strong> 2(2x + 3) − 2(x − 5) = 4x + 6 − 2x + 10 <em>(Distributive Law; '2 groups of (2x + 3)', 'the negative of 2 groups of (x − 5)')</em><br/>
+                            = 4x − 2x + 6 + 10 <em>(group like terms)</em><br/>
+                            = 2x + 16</p>
+<p><strong>(b)</strong> x(2x + 1) + 2x(x + 4) = 2x² + x + 2x² + 8x <em>(Distributive Law)</em><br/>
+                            = 2x² + 2x² + x + 8x <em>(group like terms)</em><br/>
+                            = 4x² + 9x</p>
+<p><em>081 — Chapter 3: Expansion and Factorisation of Quadratic Expressions</em></p>
+</div>
+</details>
+</section>
+<section class="practise-now">
+<h3>PRACTISE NOW 3</h3>
+<p>Expand and simplify each of the following expressions.</p>
+<ol type="a">
+<li>5(x − 4) − 3(2x + 4)</li>
+<li>2x(2x + 3) − x(2 − 5x)</li>
+</ol>
+</section>
+</div>
+</details>
+</li>
+<li>3.2 Expansion and Simplification of Quadratic Expressions</li>
+<li>3.3 Factorisation of Quadratic Expressions</li>
+<li>Summary</li>
+<li>Review Exercise 3</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 4: Further Expansion and Factorisation of Algebraic Expressions</summary>
+<ul>
+<li>4.1 Expansion and Factorisation of Algebraic Expressions</li>
+<li>4.2 Expansion Using Special Algebraic Identities</li>
+<li>4.3 Factorisation Using Special Algebraic Identities</li>
+<li>4.4 Factorisation by Grouping</li>
+<li>Summary</li>
+<li>Review Exercise 4</li>
+</ul>
+</details>
+</li>
+<li class="revision-exercise">Revision Exercise A</li>
+<li>
+<details class="unit">
+<summary>Chapter 5: Quadratic Equations and Graphs</summary>
+<ul>
+<li>5.1 Solving Quadratic Equations by Factorisation</li>
+<li>5.2 Applications of Quadratic Equations in Real-World Contexts</li>
+<li>5.3 Graphs of Quadratic Functions</li>
+<li>Summary</li>
+<li>Review Exercise 5</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 6: Algebraic Fractions and Formulae</summary>
+<ul>
+<li>6.1 Algebraic Fractions</li>
+<li>6.2 Multiplication and Division of Algebraic Fractions</li>
+<li>6.3 Addition and Subtraction of Algebraic Fractions</li>
+<li>6.4 Manipulation of Algebraic Formulae</li>
+<li>Summary</li>
+<li>Review Exercise 6</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 7: Congruence and Similarity</summary>
+<ul>
+<li>7.1 Congruent Figures</li>
+<li>7.2 Similar Figures</li>
+<li>7.3 Similarity, Enlargement and Scale Drawings</li>
+<li>Summary</li>
+<li>Review Exercise 7</li>
+</ul>
+</details>
+</li>
+<li class="revision-exercise">Revision Exercise B</li>
+<li>
+<details class="unit">
+<summary>Chapter 8: Pythagoras' Theorem</summary>
+<ul>
+<li>8.1 Pythagoras' Theorem</li>
+<li>8.2 Applications of Pythagoras' Theorem in Real-World Contexts</li>
+<li>8.3 Converse of Pythagoras' Theorem</li>
+<li>Summary</li>
+<li>Review Exercise 8</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 9: Trigonometric Ratios</summary>
+<ul>
+<li>9.1 Trigonometric Ratios</li>
+<li>9.2 Applications of Trigonometric Ratios to Find Unknown Sides of Right-Angled Triangles</li>
+<li>9.3 Applications of Trigonometric Ratios to Find Unknown Angles in Right-Angled Triangles</li>
+<li>9.4 Applications of Trigonometric Ratios in Real-World Contexts</li>
+<li>Summary</li>
+<li>Review Exercise 9</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 10: Volume and Surface Area of Pyramids, Cones and Spheres</summary>
+<ul>
+<li>10.1 Volume and Surface Area of Pyramids</li>
+<li>10.2 Volume and Surface Area of Cones</li>
+<li>10.3 Volume and Surface Area of Spheres</li>
+<li>10.4 Volume and Surface Area of Composite Solids</li>
+<li>Summary</li>
+<li>Review Exercise 10</li>
+</ul>
+</details>
+</li>
+<li class="revision-exercise">Revision Exercise C</li>
+<li>
+<details class="unit">
+<summary>Chapter 11: Probability of Single Events</summary>
+<ul>
+<li>11.1 Introduction to Probability</li>
+<li>11.2 Sample Space</li>
+<li>11.3 Probability of Single Events</li>
+<li>11.4 Further Examples on Probability of Single Events</li>
+<li>Summary</li>
+<li>Review Exercise 11</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 12: Statistical Diagrams</summary>
+<ul>
+<li>12.1 Statistical Diagrams</li>
+<li>12.2 Dot Diagrams</li>
+<li>12.3 Stem-and-Leaf Diagrams</li>
+<li>12.4 Histograms for Ungrouped Data</li>
+<li>12.5 Histograms for Grouped Data</li>
+<li>Summary</li>
+<li>Review Exercise 12</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 13: Averages of Statistical Data</summary>
+<ul>
+<li>13.1 Mean</li>
+<li>13.2 Median</li>
+<li>13.3 Mode</li>
+<li>13.4 Mean, Median and Mode</li>
+<li>Summary</li>
+<li>Review Exercise 13</li>
+</ul>
+</details>
+</li>
+<li class="revision-exercise">Revision Exercise D</li>
+<li class="course-section-title">Problems in Real-World Contexts</li>
+<li class="course-section-title">Practise Now Answers</li>
+<li class="course-section-title">Answers</li>
+</ol>
+  </template>
+  <template id="programa-3">
+<ol>
+<li>
+<details class="unit">
+<summary>Chapter 1: Quadratic Equations and Functions</summary>
+<ul>
+<li>1.1 Solving Quadratic Equations by Completing the Square</li>
+<li>1.2 Solving Quadratic Equations by Using Formula</li>
+<li>1.3 Solving Quadratic Equations by Graphical Method</li>
+<li>1.4 Solving Fractional Equations that Can Be Reduced to Quadratic Equations</li>
+<li>1.5 Applications of Quadratic Equations in Real-World Contexts</li>
+<li>1.6 Graphs of Quadratic Functions</li>
+<li>Summary</li>
+<li>Review Exercise 1</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 2: Linear Inequalities</summary>
+<ul>
+<li>2.1 Inequalities</li>
+<li>2.2 Problem Solving Involving Inequalities</li>
+<li>2.3 Solving Simultaneous Linear Inequalities</li>
+<li>Summary</li>
+<li>Review Exercise 2</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 3: Indices and Standard Form</summary>
+<ul>
+<li>3.1 Indices</li>
+<li>3.2 Laws of Indices</li>
+<li>3.3 Zero and Negative Indices</li>
+<li>3.4 Rational Indices</li>
+<li>3.5 Compound Interest</li>
+<li>3.6 Standard Form</li>
+<li>Summary</li>
+<li>Review Exercise 3</li>
+</ul>
+</details>
+</li>
+<li class="revision-exercise">Revision Exercise A</li>
+<li>
+<details class="unit">
+<summary>Chapter 4: Coordinate Geometry</summary>
+<ul>
+<li>4.1 Gradient of a Straight Line</li>
+<li>4.2 Length of a Line Segment</li>
+<li>4.3 Equation of a Straight Line</li>
+<li>Summary</li>
+<li>Review Exercise 4</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 5: Graphs of Functions and Graphical Solution</summary>
+<ul>
+<li>5.1 Graphs of Cubic Functions</li>
+<li>5.2 Graphs of Reciprocal Functions</li>
+<li>5.3 Graphs of Exponential Functions</li>
+<li>5.4 Gradient of a Curve</li>
+<li>5.5 Applications of Graphs in Real-World Contexts</li>
+<li>Summary</li>
+<li>Review Exercise 5</li>
+</ul>
+</details>
+</li>
+<li class="revision-exercise">Revision Exercise B</li>
+<li>
+<details class="unit">
+<summary>Chapter 6: Further Trigonometry</summary>
+<ul>
+<li>6.1 Sine and Cosine of Obtuse Angles</li>
+<li>6.2 Area of Triangle</li>
+<li>6.3 Sine Rule</li>
+<li>6.4 Cosine Rule</li>
+<li>Summary</li>
+<li>Review Exercise 6</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 7: Applications of Trigonometry</summary>
+<ul>
+<li>7.1 Angles of Elevation and Depression</li>
+<li>7.2 Bearings</li>
+<li>7.3 Three-Dimensional Problems</li>
+<li>Summary</li>
+<li>Review Exercise 7</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 8: Arc Length, Area of Sector and Radian Measure</summary>
+<ul>
+<li>8.1 Length of Arc</li>
+<li>8.2 Area of Sector</li>
+<li>8.3 Radian Measure</li>
+<li>8.4 Arc Length and Area of Sector Using Radian Measure</li>
+<li>Summary</li>
+<li>Review Exercise 8</li>
+</ul>
+</details>
+</li>
+<li class="revision-exercise">Revision Exercise C</li>
+<li>
+<details class="unit">
+<summary>Chapter 9: Congruence and Similarity Tests</summary>
+<ul>
+<li>9.1 Congruence Tests</li>
+<li>9.2 Similarity Tests</li>
+<li>9.3 Applications of Congruent and Similar Triangles</li>
+<li>Summary</li>
+<li>Review Exercise 9</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 10: Area and Volume of Similar Figures and Solids</summary>
+<ul>
+<li>10.1 Area of Similar Figures</li>
+<li>10.2 Volume of Similar Solids</li>
+<li>Summary</li>
+<li>Review Exercise 10</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit">
+<summary>Chapter 11: Geometrical Properties of Circles</summary>
+<ul>
+<li>11.1 Symmetric Properties of Circles</li>
+<li>11.2 Angle Properties of Circles</li>
+<li>Summary</li>
+<li>Review Exercise 11</li>
+</ul>
+</details>
+</li>
+</ol>
+  </template>
+  <template id="programa-4">
+<ol>
+<li>
+<details class="unit" open="">
+<summary>Chapter 1: Sets</summary>
+<ul>
+<li>1.1 Introduction to Set Notations</li>
+<li>1.2 Venn Diagrams, Universal Set and Complement of a Set</li>
+<li>1.3 Intersection of Two Sets</li>
+<li>1.4 Union of Two Sets</li>
+<li>1.5 Combining Universal Set, Complement of a Set, Subset, Intersection and Union of Sets</li>
+<li>Summary</li>
+<li>Review Exercise 1</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 2: Probability of Combined Events</summary>
+<ul>
+<li>2.1 Probability of Single Events</li>
+<li>2.2 Simple Combined Events, Possibility Diagrams and Tree Diagrams</li>
+<li>2.3 Addition Law of Probability and Mutually Exclusive Events</li>
+<li>2.4 Multiplication Law of Probability and Independent Events</li>
+<li>Summary</li>
+<li>Review Exercise 2</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 3: Statistical Data Analysis</summary>
+<ul>
+<li>3.1 Cumulative Frequency Table and Curve</li>
+<li>3.2 Median, Quartiles, Percentiles, Range and Interquartile Range</li>
+<li>3.3 Box-and-Whisker Plots</li>
+<li>3.4 Standard Deviation</li>
+<li>Summary</li>
+<li>Review Exercise 3</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 4: Matrices</summary>
+<ul>
+<li>4.1 Introduction</li>
+<li>4.2 Addition and Subtraction of Matrices</li>
+<li>4.3 Matrix Multiplication</li>
+<li>4.4 Applications of Matrices</li>
+<li>Summary</li>
+<li>Review Exercise 4</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 5: Vectors</summary>
+<ul>
+<li>5.1 Vectors in Two Dimensions</li>
+<li>5.2 Addition of Vectors</li>
+<li>5.3 Vector Subtraction</li>
+<li>5.4 Scalar Multiples of a Vector</li>
+<li>5.5 Expression of a Vector in Terms of Two Other Vectors</li>
+<li>5.6 Position Vectors</li>
+<li>5.7 Applications of Vectors</li>
+<li>Summary</li>
+<li>Review Exercise 5</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 6: Revision: Numbers and Algebra</summary>
+<ul>
+<li class="lesson">
+<details class="lesson" id="revision-6a-details">
+<summary>6.1 Numbers and Percentages</summary>
+<div class="lesson-content">
+<section class="practise-now">
+<h3>Revision 6A</h3>
+<p>2013 represents 100%.</p>
+<ol>
+<li>
+<ol type="i">
+<li>Calculate 68.1 / (37 − 4.592), showing all the figures on your calculator display.</li>
+<li>Give your answer in (i) correct to 1 decimal place.</li>
+</ol>
+</li>
+<li>
+<p>A piece of metal has a mass of 121 grams, correct to the nearest gram.</p>
+<ol type="a">
+<li>Write down the least possible mass of the piece of metal.</li>
+<li>The volume of the piece of metal is 14 cm³, correct to the nearest cubic centimetre. Find the greatest possible mass of 1 cubic centimetre of the piece of metal.</li>
+</ol>
+</li>
+<li>
+<p>As part of a Mathematics project during an exchange programme, Huixian is required to estimate the height of a building. She paces 20 m from <em>B</em>, the foot of the building, to a point <em>C</em> on level ground, and uses a clinometer to measure the angle of elevation <em>ACB</em> to be 79°. Find <em>AB</em>, the height of the building, giving your answer to a reasonable degree of accuracy.</p>
+<svg aria-labelledby="triangle-title triangle-desc" class="triangle-diagram" role="img" viewbox="0 0 260 220">
+<title id="triangle-title">Right-angled triangle ABC</title>
+<desc id="triangle-desc">Point A is above point B, point C is 20 metres to the right of B, angle ACB is 79 degrees, and AB is the height to find.</desc>
+<line stroke="#183247" stroke-width="3" x1="55" x2="205" y1="185" y2="185"></line>
+<line stroke="#183247" stroke-width="3" x1="55" x2="55" y1="185" y2="35"></line>
+<line stroke="#183247" stroke-width="3" x1="55" x2="205" y1="35" y2="185"></line>
+<rect fill="none" height="20" stroke="#183247" stroke-width="2" width="20" x="55" y="165"></rect>
+<path d="M 175 185 A 30 30 0 0 0 180 173" fill="none" stroke="#0071e3" stroke-width="3"></path>
+<text fill="#183247" font-size="18" font-weight="bold" x="46" y="26">A</text>
+<text fill="#183247" font-size="18" font-weight="bold" x="38" y="205">B</text>
+<text fill="#183247" font-size="18" font-weight="bold" x="210" y="205">C</text>
+<text fill="#183247" font-size="16" x="112" y="205">20 m</text>
+<text fill="#1d1d1f" font-size="16" font-weight="bold" x="155" y="166">79°</text>
+</svg>
+</li>
+<li>
+<p>The lowest temperatures recorded at the South Pole and in Singapore are −89.2 °C and 19.4 °C respectively. Find:</p>
+<ol type="i">
+<li>the difference in the temperatures recorded;</li>
+<li>the temperature that is mid-way between the two temperatures.</li>
+</ol>
+</li>
+<li>Lixin spent 2/3 of her weekly allowance on food and 1/4 of the remainder on transport. She had $27 left. How much is her weekly allowance?</li>
+<li>
+<ol type="a">
+<li>Express 792 as a product of its prime factors.</li>
+<li>A number <em>p</em> has exactly 12 factors. Two of the factors are 4 and 15. Find the value of <em>p</em>.</li>
+</ol>
+</li>
+<li>
+<ol type="a">
+<li>Express 525 as the product of its prime factors.</li>
+<li>Given that the LCM of 15, <em>x</em> and 35 is 525, find two possible values of <em>x</em> between 15 and 100.</li>
+<li>If 525<em>k</em> is a perfect square, find the smallest possible integer value of <em>k</em>.</li>
+</ol>
+</li>
+<li>
+<p>When written as the product of their prime factors:</p>
+<p><em>a</em> is 2⁴ × 3⁶, <em>b</em> is 2² × 3 × 5, <em>c</em> is 2 × 3³ × 5 × 7.</p>
+<p>Write down, as a product of its prime factors:</p>
+<ol type="a">
+<li>the value of the square root of <em>a</em>;</li>
+<li>the LCM of <em>a</em>, <em>b</em> and <em>c</em>;</li>
+<li>the greatest number that will divide <em>a</em>, <em>b</em> and <em>c</em> exactly.</li>
+</ol>
+</li>
+<li>A patient has to take three types of medication — pill <em>A</em> once every 3 hours, pill <em>B</em> once every 4 hours and pill <em>C</em> once every 6 hours. He takes all three pills at 0900. At what time will he take all three pills together again?</li>
+<li>
+<ol type="a">
+<li>At a school's graduation dinner, there are 402 students and each student pays $70.35. By approximating both the number of students and the amount paid by each student to 2 significant figures, estimate the total cost of the graduation dinner.</li>
+<li>The school photographer took a total of 680 photographs, each with an average file size of 2.5 megabytes. Calculate the total file size, in gigabytes, of the 680 photographs.<br/><em>Hint: 1 megabyte = 10⁶ bytes and 1 gigabyte = 10⁹ bytes</em></li>
+</ol>
+</li>
+<li>
+<p>At a warehouse sale, all prices are reduced by 22.5%. The price of a set of waterproof headphones during the sale is $139.50.</p>
+<ol type="i">
+<li>Find its original price.</li>
+<li>The original price in (i) is inclusive of 7% Goods and Services Tax (GST). Find the amount of GST payable.</li>
+</ol>
+</li>
+<li>
+<p>In 2012, the total trade in Singapore was $985 billion.</p>
+<ol type="i">
+<li>Express 985 billion in standard form. (1 billion = 10³ million)</li>
+<li>In 2013, the total trade decreased by 0.5%. Calculate the total trade in 2013 in billion, giving your answer correct to 2 significant figures.</li>
+</ol>
+</li>
+<li>A hydrogen atom has an atomic radius of <em>h</em> picometres (pm), where <em>h</em> = 50 and 1 pm = 10⁻¹² m. Express this radius in metres. Give your answer in standard form.</li>
+<li>
+<p>Given that <em>P</em> = 7.8 × 10⁵ and <em>Q</em> = 3.9 × 10³, express each of the following in standard form.</p>
+<ol type="i">
+<li>2<em>P</em> − <em>Q</em></li>
+<li>0.3(<em>P</em> + 4<em>Q</em>)</li>
+<li><em>P</em> / <em>Q</em></li>
+<li>(2<em>PQ</em>)⁻¹/³</li>
+</ol>
+</li>
+<li>
+<p>Expressing your answer as a power of 11, find:</p>
+<ol type="i">
+<li>11⁷ ÷ 11⁻¹</li>
+<li>1 / 11¹³</li>
+<li>⁵√11</li>
+</ol>
+</li>
+<li>
+<ol type="a">
+<li>Given that 3⁶<em>c</em> × 2 = 12, find the value of <em>c</em>.</li>
+<li>Simplify 1 ÷ 2<em>x</em>⁻⁵.</li>
+<li>Given that 8² ÷ 16³/⁴ = 1 / 2<em>m</em>, find the value of <em>m</em>.</li>
+<li>Given that 10<em>n</em> = (10⁵ × 10) / (10²)³, find the value of <em>n</em>.</li>
+</ol>
+</li>
+<li>
+<ol type="i">
+<li>Convert 4 200 000 m³ into cm³, giving your answer in standard form.</li>
+<li>Given that the water storage capacity of Bedok Reservoir is approximately 12.8 million cubic metres, express the storage capacity of Bedok Reservoir as a percentage of that of MacRitchie Reservoir.</li>
+</ol>
+</li>
+<li>
+<table>
+<thead>
+<tr><th></th><th>Vietnam</th><th>Indonesia</th><th>Canada</th></tr>
+</thead>
+<tbody>
+<tr><th>Population</th><td>90.5 million</td><td>2.38 × 10⁸</td><td>3.45 × 10⁷</td></tr>
+<tr><th>Number of Mobile Phones</th><td>7.23 × 10⁷</td><td>237 million</td><td>26.5 million</td></tr>
+</tbody>
+</table>
+<ol type="a">
+<li>2.38 × 10⁸ can be written as <em>k</em> million. Find the value of <em>k</em>.</li>
+<li>Using information from the table above:
+                                  <ol type="i">
+<li>find the number of times that the population in Vietnam is as large as that in Canada;</li>
+<li>calculate the average number of mobile phones per person in Indonesia.</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<ol type="a">
+<li>The price of rice has increased by 25%. Calculate the percentage of rice consumption to be decreased so that there would be no increase in the expenditure of a household.</li>
+<li>The length of a rectangle is increased by 20% and its width is decreased by 20%. Find the percentage change, if any, in its area.</li>
+</ol>
+</li>
+<li>
+<p>Two property agencies charge the following commissions to sell a piece of property.</p>
+<table>
+<thead>
+<tr><th></th><th>Chan and Partners</th><th>Lim and Partners</th></tr>
+</thead>
+<tbody>
+<tr><th>First $200 000</th><td>5%</td><td>3.5%</td></tr>
+<tr><th>Remaining Selling Price</th><td>1.5%</td><td>2.5%</td></tr>
+</tbody>
+</table>
+<p>Mr Koh wants to sell a condominium for $2.8 million. Determine which property agency he should engage to sell the condominium. Explain your answer.</p>
+</li>
+</ol>
+</section>
+</div>
+</details>
+</li>
+<li class="lesson">
+<details class="lesson">
+<summary>6.2 Proportion, Ratio, Rate and Speed</summary>
+<div class="lesson-content">
+<section class="practise-now">
+<h3>Revision 6B</h3>
+<ol>
+<li>A farmer has enough food to feed 30 cows for 20 days. If 10 cows are added to the farm, find the number of days the same amount of food will feed all the cows.</li>
+<li>In a factory, 4 workers can manufacture 80 chairs in 12 days. How long will 24 workers take to manufacture 300 chairs?</li>
+<li>Nora, Michael and Ethan share 180 postcards in such a way that Nora has 2.5 times as many postcards as Michael, and Michael has 4 times as many postcards as Ethan. How many postcards does each of them have?</li>
+<li>A sum of money is divided among Jun Wei, Amirah and Shirley in the ratio 3 : 4 : 5. After Shirley gives Jun Wei $30, the ratio becomes 9 : 10 : 11. Find the amount of money Jun Wei has now.</li>
+<li>Nora deposited $800 in a bank at the end of 2013 and another $700 in the same bank at the end of 2014. The bank offers simple interest at a rate of 1.2% per annum. Find the total amount she has in the bank at the end of 2015.</li>
+<li>
+<p>One week before his trip to New Zealand, Rui Feng exchanged Singapore dollars (S$) for New Zealand dollars (NZ$) at a rate of NZ$0.96 = S$1.</p>
+<ol type="i">
+<li>Calculate, in NZ$, the amount received for S$1800.</li>
+</ol>
+<p>Upon his return, he exchanged his remaining NZ$350 into S$ at a rate of NZ$0.98 = S$1.</p>
+<ol start="2" type="i">
+<li>Calculate, in S$, the amount received for NZ$350.</li>
+</ol>
+</li>
+<li>In 2014, Mr Chua earned a gross annual income of $220 000. Of this $220 000, the amount that will not be subjected to income tax is personal relief $3000, child relief $4000 per child, parent relief $5000 per parent and CPF contributions $28 500. Given that Mr Chua lives with 3 children and 2 parents, and that for the remaining income that will be taxed, the gross tax payable for the first $160 000 is $13 950 and the tax rate for the rest is 17%, find his income tax payable.</li>
+<li>
+<p>It is given that y is proportional to xⁿ. Write down the value of n when:</p>
+<ol type="i">
+<li>y cm³ is the volume of a solid sphere of radius x cm;</li>
+<li>an object travels a fixed distance at a speed of y m/s for x s.</li>
+</ol>
+</li>
+<li>Given that y varies inversely as x, copy and complete the table and express y in terms of x.<br/>
+<table><thead><tr><th>x</th><td>8</td><td>10</td><td></td></tr></thead><tbody><tr><th>y</th><td>2.5</td><td></td><td>0.8</td></tr></tbody></table>
+</li>
+<li>
+<p>A carton contains solid cones with equal heights. The volume, V cm³, of each cone is directly proportional to the square of the radius, r cm. The cone with radius 5 cm has a volume of 240 cm³.</p>
+<ol type="a">
+<li>
+<ol type="i">
+<li>Find an equation connecting V and r.</li>
+<li>Find the volume of the cone with radius 8 cm, correct to the nearest whole number.</li>
+</ol>
+</li>
+<li>Cone P has a radius 25% greater than cone Q. Write down the ratio of the volume of P to the volume of Q.</li>
+</ol>
+</li>
+<li>Given that y is directly proportional to x² and that the difference between the values of y when x = 2 and x = 5 is 32, express y in terms of x and find y when x = 3.</li>
+<li>
+<p>The force of attraction, F Newtons, between two magnets is inversely proportional to the square of the distance, d cm, between them. When d = 8 cm, F = 10 Newtons.</p>
+<ol type="a">
+<li>Find a formula for F in terms of d.</li>
+<li>Given F = 25 Newtons, find d.</li>
+<li>At a certain distance, F = 12 Newtons. Find F when the distance is doubled.</li>
+</ol>
+</li>
+<li>
+<p>A map is drawn to a scale of 1 : 20 000.</p>
+<ol type="a">
+<li>Express the scale as 1 cm represents n km. Find n.</li>
+<li>The distance between two police stations is 18 cm on the map. Find the actual distance in kilometres.</li>
+<li>A nature reserve has an actual area of 3.2 km². Find its area on the map in square centimetres.</li>
+</ol>
+</li>
+<li>
+<p>On a map with scale 1 cm to 4 km, the distance between a university and a polytechnic is 6 cm and the area of the university is 40 cm².</p>
+<ol type="a">
+<li>Calculate the actual distance between the university and the polytechnic.</li>
+<li>On another map with scale 1 : n, the area of the university is 0.4 cm². Find n.</li>
+</ol>
+</li>
+<li>
+<p>A model lorry is made to a scale of 1 : 20.</p>
+<ol type="a">
+<li>If the model is 24 cm long, find the actual length.</li>
+<li>If the actual load platform area is 10 m², find the model area in cm².</li>
+<li>If the model fuel tank is 30 cm³, find the actual fuel capacity in litres.</li>
+</ol>
+</li>
+<li>An aeroplane flies 3240 km from Singapore to Taipei City at an average speed of 700 km/h.<ol type="i"><li>Convert 700 km/h into m/s.</li><li>Calculate the flight time in hours and minutes, correct to the nearest minute.</li></ol></li>
+<li>The diameter of a wheel of a mountain bicycle is 58.4 cm. If it travels at 25 km/h, find the number of revolutions made per minute, correct to the nearest whole number. (Take π = 3.142.)</li>
+<li>A van driver covers a journey of 117 km in 6.5 hours. After 2.34 hours, he has travelled 57 km. Calculate how much the van driver must reduce his average speed to arrive on time.</li>
+<li>
+<p>A cyclist rides from Burnie to Devonport for 2 hours at x km/h and then for 1.5 hours at (x − 3) km/h.</p>
+<ol type="i">
+<li>Write an expression for the distance in terms of x.</li>
+</ol>
+<p>After resting for half an hour, the cyclist returns at (x + 1) km/h for 3 hours.</p>
+<ol start="2" type="i">
+<li>Write another expression for the distance.</li>
+<li>Form an equation in x and find the distance.</li>
+<li>Find the average speed for the whole journey.</li>
+</ol>
+</li>
+<li>A radar signal travels at 298 000 km/h and returns to the transmitter at the same speed.<ol type="i"><li>Convert 298 000 km/h to m/s in standard form.</li><li>Two aircraft are 372.5 m different in distance from the radar station. Find the difference in the reflected signal times in standard form.</li></ol></li>
+</ol>
+</section>
+</div>
+</details>
+</li>
+<li class="lesson">
+<details class="lesson">
+<summary>6.3 Algebraic Manipulation and Formulae</summary>
+<div class="lesson-content">
+<section class="practise-now">
+<h3>Revision 6C</h3>
+<ol>
+<li>
+<p>Simplify:</p>
+<ol type="a">
+<li>3(2x − 1) − 4(x − 7)</li>
+<li>14 − 3(5 − 4x) + 6x</li>
+<li>7(2y + 3) − 4(3 − y)</li>
+<li>9(5p − 6) + 4(7 − 13p)</li>
+<li>5 − 3(q + r) − 6(3r − 2q)</li>
+<li>(a + 2b)² − (a − 2b)²</li>
+</ol>
+</li>
+<li>
+<p>Factorise completely:</p>
+<ol type="a">
+<li>5x² − 20x²y</li>
+<li>x² − 4xy + 4y²</li>
+<li>(3x + 4y)² − 9z²</li>
+<li>6x² − 31x + 35</li>
+<li>5p² + 11p + 2</li>
+</ol>
+</li>
+<li>
+<p>Simplify:</p>
+<ol type="a">
+<li>2[3a − 2(3a − 1) + 4(a + 1)]</li>
+<li>8(x − y) − [x − y − 3(y − z − x)]</li>
+<li>2b(c − a) − [3c(a − b) − 3a(b + c)]</li>
+<li>3(a − c) − {5(2a − 3b) − [5a − 7(a − b)]}</li>
+</ol>
+</li>
+<li>
+<p>Simplify the algebraic fractions:</p>
+<ol type="a">
+<li>(25a²b²c × bc³)/(100a³) ÷ (15c²)⁻¹</li>
+<li>8a⁵b²c(−2ab)²</li>
+<li>(2a²b³)/(3b) ÷ (2a)²/(15ab²)</li>
+<li>(a − 1)/(a − b) ÷ (1 − a)/(a² − b²)</li>
+<li>(2x² + 11x + 15)/(x² − 9)</li>
+</ol>
+</li>
+<li>
+<p>Factorise completely:</p>
+<ol type="a">
+<li>x² + 3y + xy + 3x</li>
+<li>ab − bc − ac + c²</li>
+<li>ax − kx − ah + kh</li>
+<li>20ac − 4ad − 15kc + 3kd</li>
+<li>6a² + 3ab − 8ka − 4kb</li>
+</ol>
+</li>
+<li>
+<p>Make the letter in brackets the subject:</p>
+<ol type="a">
+<li>ax² + bx + c = 0 [b]</li>
+<li>1/(a + b) + 2/(3c) = k [c]</li>
+<li>√(4x² − 5k) = 2x + 3 [x]</li>
+<li>v² = u² + 2as [u]</li>
+<li>x = ∛(ab − a) [a]</li>
+</ol>
+</li>
+<li>
+<p>Express as a single fraction in simplest form:</p>
+<ol type="a">
+<li>3/4 + x − 3/(2x)</li>
+<li>2y + 3/(9y² − 1) − 5/(3y − 1)</li>
+<li>3a/(a − 3) + 2a + 4</li>
+<li>(2p² + 4p − 5) − 1/(p − 1)</li>
+<li>5x/(2x − y) + y/(3x − y)</li>
+</ol>
+</li>
+<li>
+<p>Express as a single fraction in simplest form:</p>
+<ol type="a">
+<li>1/(1 − x) + 2/(1 + x) + 2x/(x² − 1)</li>
+<li>3/(x + 2) − (x − 5)/(x² − 4) + 1/(x − 2)</li>
+<li>1/(2x − 3) − 2/(x + 2) − (2x − x²)/(2x² + x − 6)</li>
+<li>5/(x − 2) − 3/x + x²/(x² − x − 2) + x/(x + 1)</li>
+</ol>
+</li>
+<li>Given that 3/a = 2b + 1/c, <ol type="i"><li>make b the subject;</li><li>find b when a = 215 and c = −3.</li></ol></li>
+<li>
+<p>V = b²/(2(a + 3h)), where h is height and a and b are constants.</p>
+<ol type="a">
+<li>Make h the subject.</li>
+<li>Find:
+                                  <ol type="i">
+<li>V when h = 1.5, a = 0.2 and b = 1.2;</li>
+<li>h when V = 12, a = 2.5 and b = 0.4;</li>
+<li>the value(s) of b when V = 15, h = 2.4 and a = 0.25.</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>The hyperbola x²/a² − y²/b² = 1.<ol type="i"><li>Make y the subject.</li><li>Find y when x = −5, a = 3 and b = 2.</li></ol></li>
+<li>Pipe A fills a pool in x hours; Pipe B takes 1.5 hours longer. Write expressions for the fraction filled in one hour by:<ol type="i"><li>Pipe A;</li><li>Pipe B in two hours;</li><li>both pipes in one hour.</li></ol></li>
+<li>
+<ol type="a">
+<li>Write the next two terms: 16, 5/12, 2/3, 11/12, …</li>
+<li>Write an expression for the nth term of 0, −1, −8, −27, −64, …</li>
+</ol>
+</li>
+<li>
+<p>The sequence u₁ = 1² − 1, u₂ = 2² − 2, u₃ = 3² − 3, u₄ = 4² − 4.</p>
+<ol type="i"><li>Find u₅ and u₆.</li><li>Find uₙ.</li><li>Find the term equal to 110.</li></ol>
+</li>
+<li>
+<ol type="a">
+<li>A class has (x + 1) boys and (y + 2) girls. The average age is q and boys' average is p. Find the girls' average age.</li>
+<li>In 2 years Michael's age will be twice Ethan's. If the sum of their ages in 5 years is x, find Michael's present age in terms of x.</li>
+</ol>
+</li>
+<li>
+<p>Squares enclose numbers in the number array shown in the original diagram.</p>
+<ol type="i"><li>Find S₃, S₄ and S₅.</li><li>Find Sₙ in terms of n.</li><li>If Sₖ = 44 100, find k.</li></ol>
+</li>
+<li>
+<p>Cubes of side n cm are painted on their outer surfaces.</p>
+<ol type="a"><li>For n = 4, find a, b, c and d.</li><li>For n = 10, find cubes with 3 faces painted.</li><li>For n = 5, find cubes with no paint.</li><li>For side n, find cubes with (i) 2 faces, (ii) 1 face, (iii) no faces painted.</li></ol>
+</li>
+<li>
+<p>Toothpick square patterns have T toothpicks, S small squares and P meeting points.</p>
+<ol type="i"><li>Find l, m and n.</li><li>Write a formula connecting T, S and P.</li><li>For T = 364 and S = 169, find P.</li><li>Explain why 112 cannot appear in both S and P.</li><li>Explain why 4442 cannot appear in T.</li></ol>
+</li>
+<li>
+<p>For an n-sided polygon, v diagonals meet at vertex V and d total diagonals exist.</p>
+<ol type="a"><li>Find p and q and explain.</li><li>Find r and s.</li><li>Write v in terms of n.</li><li>Find an equation connecting n, v and d, express d in terms of n, and find d for n = 30.</li></ol>
+</li>
+<li>The first terms are 1024, 512, 256, p, 64.<ol type="i"><li>Find p.</li><li>Find the nth term.</li><li>If the kth term is 1/4, find k.</li></ol></li>
+</ol>
+</section>
+</div>
+</details>
+</li>
+<li class="lesson">
+<details class="lesson">
+<summary>6.4 Revision 6D</summary>
+<div class="lesson-content">
+<section class="practise-now">
+<h3>Revision 6D</h3>
+<ol>
+<li>
+<p>Given that −2 ≤ x ≤ 7, find the value of:</p>
+<ol type="i">
+<li>the largest integer value of x;</li>
+<li>the smallest integer value of x;</li>
+<li>the largest prime number that x can be.</li>
+</ol>
+</li>
+<li>
+<p>Solve each inequality and illustrate each solution set on a number line.</p>
+<ol type="a">
+<li>9x − 7 ≤ 12</li>
+<li>7 − 2x &gt; 2</li>
+<li>3 + 5x ≥ 32</li>
+<li>3x − 4 ≥ x/3 − 2</li>
+<li>12 &lt; 3x − 1 &lt; 27</li>
+</ol>
+</li>
+<li>
+<p>Solve each pair of simultaneous equations.</p>
+<ol type="a">
+<li>x + 2y = 8, 3x + 2y = 12</li>
+<li>x + y = 5/6, x − y = 1/6</li>
+<li>3a − 2b = 1, 5a + 3b = −11</li>
+<li>3p − 4q − 24 = 0, 5p − 6q − 38 = 0</li>
+<li>x/4 + 3y/5 = −4, x/5 + y/4 = −9/10</li>
+</ol>
+</li>
+<li>
+<p>Solve each equation, giving answers correct to 3 significant figures where necessary.</p>
+<ol type="a">
+<li>(x − 5)(x + 3) = 7</li>
+<li>(3x − 2)(2x + 7) = 0</li>
+<li>2x² + 5x − 12 = 0</li>
+<li>4x² − 3x = 7</li>
+<li>7x² + 15x − 3 = 0</li>
+</ol>
+</li>
+<li>
+<p>Solve each equation.</p>
+<ol type="a">
+<li>3x(x + 4) + 28(x + 2) + 21 = 0</li>
+<li>2(4x² + 23x) = 105</li>
+<li>(x − 1)² − 16 = 0</li>
+<li>5/(x − 1) = 3 + 4/x</li>
+<li>x/(1 + x) + (x + 1)/(1 − 3x) = 1/4</li>
+<li>2/(3x) = (x − 2)/(4(x + 3))</li>
+<li>5/(x + 2) − 5/(x² − 4) = 0</li>
+</ol>
+</li>
+<li>
+<p>One solution of 2x² + qx − 2 = 0 is x = −2. Find:</p>
+<ol type="i">
+<li>the value of q;</li>
+<li>the other solution of the equation.</li>
+</ol>
+</li>
+<li>
+<p>The sides of a rectangle are 9 cm and 6 cm, correct to the nearest cm. Find:</p>
+<ol type="a">
+<li>the smallest possible value of its perimeter;</li>
+<li>the largest possible value of its area.</li>
+</ol>
+</li>
+<li>
+<ol type="a">
+<li>Find the integer value of a for which −5 &lt; 12 − 3a &lt; −1.</li>
+<li>Find the odd integer values of b for which b − 5 ≤ 7 and 3b − 2 ≥ 11.</li>
+<li>Solve 2/7 &lt; 2x − 1 &lt; (9 + 2x)/12, illustrating the solution on a number line.</li>
+</ol>
+</li>
+<li>
+<p>Given that −5 ≤ 4x + 1 ≤ 2x + 9 and −6 ≤ 2y − 2 ≤ 8, find:</p>
+<ol type="a">
+<li>the greatest value of x − y;</li>
+<li>the smallest value of (x + y)(x − y).</li>
+</ol>
+</li>
+<li>
+<p>Given that 1 ≤ x ≤ 5 and −1 ≤ y ≤ 7, find:</p>
+<ol type="i">
+<li>the greatest possible value of 2x − y;</li>
+<li>the least possible value of 2xy;</li>
+<li>the greatest possible value of y/x.</li>
+</ol>
+</li>
+<li>In a multiple-choice quiz of 25 questions, 2 points are awarded for a correct answer and 1 point is deducted for an incorrect answer. No points are deducted for an unanswered question. Raj answered only 21 questions. If his total score is not more than 33, find the maximum number of questions he answered correctly.</li>
+<li>The diagonal of a rectangle exceeds its length by 4 cm and its width by 6.4 cm. Find the length of the diagonal.</li>
+<li>
+<p>The length of a book page is 3.4 cm more than its width, and its area is 125 cm². Given that the width is x cm:</p>
+<ol type="i">
+<li>form an equation in x;</li>
+<li>hence, find the length of the page, giving your answer correct to 2 decimal places.</li>
+</ol>
+</li>
+<li>A 2.4-km nature trail at MacRitchie Reservoir has sections A and B. A runner completes the trail in 9 minutes 10 seconds, averaging 4 m/s on section A and 5 m/s on section B. Find the distance of each section in kilometres.</li>
+<li>A 2-digit number has digits that sum to 11. When the digits are reversed, the new number is 27 less than the original. Find the original number.</li>
+<li>
+<p>A night train travels between Singapore and Segamat, a distance of 200 km each way.</p>
+<ol type="i">
+<li>If its average speed from Singapore to Segamat is x km/h, write an expression for the journey time in hours.</li>
+<li>On the return journey its speed increases by 5 km/h. Write an expression for the return journey time in hours.</li>
+<li>If the difference in journey times is 1 hour 15 minutes, form an equation in x and show that it reduces to x² + 5x − 800 = 0.</li>
+<li>Solve x² + 5x − 800 = 0 and hence find the speed of the train from Segamat to Singapore.</li>
+</ol>
+</li>
+<li>The numerator of a fraction is 2 less than its denominator. When both the numerator and denominator increase by 3, the fraction increases by 3/20. Find the original fraction.</li>
+<li>
+<p>A fruitseller bought x apples for $32 and sold each at a profit of 5 cents.</p>
+<ol type="a">
+<li>
+                                  Write down, in terms of x, expressions for:
+                                  <ol type="i">
+<li>the cost price of one apple;</li>
+<li>the selling price of one apple.</li>
+</ol>
+</li>
+<li>When he sold all except 20 apples, he received $35. Form an equation in x and show that it reduces to x² − 80x − 12 800 = 0.</li>
+<li>Solve the equation and hence find the number of apples bought.</li>
+</ol>
+</li>
+<li>
+<p>Two pipes, A and B, can fill a marine aquarium in 48 minutes when both operate at the same time. Pipe B takes 40 minutes longer than Pipe A to fill it alone.</p>
+<ol type="a">
+<li>Given that Pipe A takes x minutes, form an equation in x and show that it reduces to x² − 56x − 1920 = 0.</li>
+<li>
+<ol type="i">
+<li>Solve x² − 56x − 1920 = 0.</li>
+<li>Briefly explain why one answer cannot be accepted.</li>
+</ol>
+</li>
+<li>Find the time taken by Pipe B to fill the aquarium by itself, giving your answer in hours.</li>
+</ol>
+</li>
+</ol>
+</section>
+</div>
+</details>
+</li>
+<li>6.4 Equations and Inequalities</li>
+<li>6.5 Functions and Graphs</li>
+<li>6.6 Graphs in Practical Situations</li>
+<li>6.7 Sets</li>
+<li>6.8 Matrices</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 7: Revision: Geometry and Measurement</summary>
+<ul>
+<li>7.1 Angles, Triangles and Polygons</li>
+<li>7.2 Congruence and Similarity</li>
+<li>7.3 Pythagoras' Theorem and Trigonometry</li>
+<li>7.4 Mensuration</li>
+<li>7.5 Coordinate Geometry</li>
+<li>7.6 Vectors in Two Dimensions</li>
+<li>7.7 Properties of Circles</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 8: Revision: Probability and Statistics</summary>
+<ul>
+<li>8.1 Probability</li>
+<li>8.2 Statistics</li>
+</ul>
+</details>
+</li>
+<li class="course-section-title">Problems in Real-World Contexts</li>
+<li class="course-section-title">Practise Now Answers</li>
+<li class="course-section-title">Answers</li>
+</ol>
+  </template>
+  <template id="programa-5">
+<ol>
+<li>
+<details class="unit" open="">
+<summary>Chapter 1: Simultaneous Equations, Polynomials and Partial Fractions</summary>
+<ul>
+<li>1.1 Linear and Non-linear Simultaneous Equations</li>
+<li>1.2 Polynomials</li>
+<li>1.3 Remainder Theorem</li>
+<li>1.4 Factor Theorem</li>
+<li>1.5 Cubic Expressions and Equations</li>
+<li>1.6 Partial Fractions ★</li>
+<li>Summary</li>
+<li>Review Exercise 1</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 2: Quadratic Equations, Inequalities and Modulus Functions</summary>
+<ul>
+<li>2.1 Sum and Product of Roots</li>
+<li>2.2 Nature of Roots of a Quadratic Equation</li>
+<li>2.3 Maximum and Minimum Values of General Quadratic Functions</li>
+<li>2.4 Quadratic Inequalities</li>
+<li>2.5 Intersection of a Line and a Curve</li>
+<li>2.6 Modulus Functions ★</li>
+<li>2.7 Graphs of Modulus Functions ★</li>
+<li>Summary</li>
+<li>Review Exercise 2</li>
+</ul>
+</details>
+</li>
+<li class="revision-exercise">Revision Exercise A</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 3: Binomial Theorem</summary>
+<ul>
+<li>3.1 Binomial Expansion of (1 + b)ⁿ</li>
+<li>3.2 Binomial Coefficients</li>
+<li>3.3 Binomial Theorem</li>
+<li>3.4 Applications of Binomial Theorem</li>
+<li>Summary</li>
+<li>Review Exercise 3</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 4: Indices, Surds and Logarithms</summary>
+<ul>
+<li>4.1 Indices</li>
+<li>4.2 Surds</li>
+<li>4.3 Introduction to Logarithms ★</li>
+<li>4.4 Laws of Logarithms and Change of Base Formula ★</li>
+<li>4.5 Logarithmic and Exponential Equations ★</li>
+<li>4.6 Graphs of Exponential and Logarithmic Functions ★</li>
+<li>4.7 Applications of Logarithms and Exponents ★</li>
+<li>Summary</li>
+<li>Review Exercise 4</li>
+</ul>
+</details>
+</li>
+<li class="revision-exercise">Revision Exercise B</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 5: Coordinate Geometry</summary>
+<ul>
+<li>5.1 Midpoint of a Line Segment</li>
+<li>5.2 Parallel and Perpendicular Lines</li>
+<li>5.3 More Problems on Equations of Straight Lines</li>
+<li>5.4 Area of Rectilinear Figures</li>
+<li>Summary</li>
+<li>Review Exercise 5</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 6: Further Coordinate Geometry</summary>
+<ul>
+<li>6.1 Equation of a Circle</li>
+<li>6.2 Graphs of y² = kx</li>
+<li>6.3 Graphs of Power Functions</li>
+<li>Summary</li>
+<li>Review Exercise 6</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 7: Linear Law ★</summary>
+<ul>
+<li>7.1 Why study Linear Law?</li>
+<li>7.2 Converting from a Non-linear Equation to a Linear Form</li>
+<li>7.3 Converting from a Linear Form to a Non-linear Equation</li>
+<li>7.4 Applications of Linear Law</li>
+<li>Summary</li>
+<li>Review Exercise 7</li>
+</ul>
+</details>
+</li>
+<li class="revision-exercise">Revision Exercise C</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 8: Trigonometric Functions and Equations</summary>
+<ul>
+<li>8.1 Trigonometric Ratios of Special Angles</li>
+<li>8.2 General Angles</li>
+<li>8.3 Trigonometric Ratios of General Angles</li>
+<li>8.4 Graphs of Trigonometric Functions</li>
+<li>8.5 Further Trigonometric Graphs</li>
+<li>8.6 Graphs of y = |f(x)|, where f(x) is trigonometric ★</li>
+<li>8.7 Cosecant, Secant and Cotangent Ratios</li>
+<li>8.8 Trigonometric Equations</li>
+<li>Summary</li>
+<li>Review Exercise 8</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 9: Trigonometric Identities and Formulae</summary>
+<ul>
+<li>9.1 Trigonometric Identities</li>
+<li>9.2 Proving of Identities</li>
+<li>9.3 Addition Formulae</li>
+<li>9.4 Double Angle Formulae</li>
+<li>9.5 Further Proving of Identities</li>
+<li>9.6 R-Formulae</li>
+<li>Summary</li>
+<li>Review Exercise 9</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 10: Proofs in Plane Geometry ★</summary>
+<ul>
+<li>10.1 Basic Proofs in Plane Geometry</li>
+<li>10.2 Proofs using Congruence and Similarity Tests</li>
+<li>10.3 Midpoint Theorem</li>
+<li>10.4 Tangent-Chord Theorem (Alternate Segment Theorem)</li>
+<li>Summary</li>
+<li>Review Exercise 10</li>
+</ul>
+</details>
+</li>
+<li class="revision-exercise">Revision Exercise D</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 11: Differentiation and its Applications</summary>
+<ul>
+<li>11.1 Gradient Functions</li>
+<li>11.2 Five Rules of Differentiation</li>
+<li>11.3 Equations of Tangent and Normal to a Curve</li>
+<li>11.4 Rates of Change</li>
+<li>Summary</li>
+<li>Review Exercise 11</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 12: Further Applications of Differentiation</summary>
+<ul>
+<li>12.1 Higher Derivatives</li>
+<li>12.2 Increasing and Decreasing Functions</li>
+<li>12.3 Stationary Points</li>
+<li>12.4 Problems on Maximum and Minimum Values</li>
+<li>Summary</li>
+<li>Review Exercise 12</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 13: Differentiation of Trigonometric, Logarithmic &amp; Exponential Functions and their Applications ★</summary>
+<ul>
+<li>13.1 Derivatives of Trigonometric Functions</li>
+<li>13.2 Derivatives of Logarithmic Functions</li>
+<li>13.3 Derivatives of Exponential Functions</li>
+<li>13.4 Further Applications of Differentiation</li>
+<li>Summary</li>
+<li>Review Exercise 13</li>
+</ul>
+</details>
+</li>
+<li class="revision-exercise">Revision Exercise E</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 14: Integration</summary>
+<ul>
+<li>14.1 Integration as the Reverse of Differentiation</li>
+<li>14.2 Two Rules of Integration</li>
+<li>14.3 Integration of a Function involving a Linear Factor</li>
+<li>14.4 Integration of Trigonometric Functions ★</li>
+<li>14.5 Integration of Functions of the Forms 1/x and 1/(ax + b) ★</li>
+<li>14.6 Integration of Exponential Functions ★</li>
+<li>14.7 Further Examples of Integration</li>
+<li>Summary</li>
+<li>Review Exercise 14</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 15: Applications of Integration</summary>
+<ul>
+<li>15.1 Definite Integrals</li>
+<li>15.2 Further Examples on Definite Integrals</li>
+<li>15.3 Area under a Curve</li>
+<li>Summary</li>
+<li>Review Exercise 15</li>
+</ul>
+</details>
+</li>
+<li>
+<details class="unit" open="">
+<summary>Chapter 16: Kinematics ★</summary>
+<ul>
+<li>16.1 Application of Differentiation in Kinematics</li>
+<li>16.2 Application of Integration in Kinematics</li>
+<li>Summary</li>
+<li>Review Exercise 16</li>
+</ul>
+</details>
+</li>
+<li class="revision-exercise">Revision Exercise F</li>
+<li class="course-section-title">Answers to Practise Now</li>
+<li class="course-section-title">Answers to Exercises</li>
+</ol>
+  </template>
+
   <script src="app.js"></script>
+  <script src="programa.js"></script>
+  <script src="revisiones-datos.js"></script>
+  <script src="revisiones.js"></script>
 </body>
 </html>
