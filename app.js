@@ -106,6 +106,12 @@ const ESTRUCTURA = {
   }
 };
 
+/* Alumnos iniciales por año (solo códigos, no nombres). Se cargan una vez
+   por navegador. Para agregar otro año, añade su lista aquí. */
+const ALUMNOS_INICIALES = {
+  "4": ["ALG", "BSC", "CMP", "CRB", "DZC", "EWR", "GSM", "LNS", "LLR", "MNS", "MLL", "MNZ", "NGR", "NCS", "PLL", "RVT", "SNC", "SRE", "SPK", "VND", "WRN"]
+};
+
 /* Estados posibles. El clic en una celda avanza en este orden. */
 const ESTADOS = [
   { id: "no",       nombre: "No iniciado" },
@@ -600,7 +606,21 @@ function iniciar() {
     pintar();
   });
 
+  cargarAlumnosIniciales();
   pintar();
+}
+
+function cargarAlumnosIniciales() {
+  const marca = CLAVE + "-iniciales-v1";
+  try {
+    if (localStorage.getItem(marca)) return;
+    Object.entries(ALUMNOS_INICIALES).forEach(([anio, codigos]) => {
+      agregarSinRepetir(anio, codigos.map((c) => ({ id: "ini-" + anio + "-" + c, nombre: c, obs: "", unidades: {} })));
+      datos.fijas[anio] = true;
+    });
+    guardar();
+    localStorage.setItem(marca, "1");
+  } catch (error) { /* sin almacenamiento: se pueden importar a mano */ }
 }
 
 document.addEventListener("DOMContentLoaded", iniciar);
