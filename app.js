@@ -124,7 +124,6 @@ const ESTADOS = [
    DATOS Y PERSISTENCIA
    ================================================================== */
 const CLAVE = "seguimiento-matematica-v1";
-const CLAVE_REVISIONES = "year4-student-results"; // puntajes de Revision 6A-6D
 const $ = (id) => document.getElementById(id);
 const esObjeto = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
 const nombreEstado = (id) => ESTADOS.find((e) => e.id === id).nombre;
@@ -275,15 +274,6 @@ function agregarSinRepetir(anio, alumnos) {
   return agregados;
 }
 
-function leerRevisiones() {
-  try {
-    const lista = JSON.parse(localStorage.getItem(CLAVE_REVISIONES) || "[]");
-    return Array.isArray(lista) ? lista : [];
-  } catch (error) {
-    return [];
-  }
-}
-
 /* ==================================================================
    INTERFAZ
    ================================================================== */
@@ -316,10 +306,7 @@ function pintarMetricas() {
 }
 
 function textoAvance(alumno) {
-  const revision = resumenRevisiones(alumno.id, anioActual);
-  const extra = revision.respondidas
-    ? ` · Revisiones ${revision.porcentaje}% (${revision.mal} por corregir)` : "";
-  return `${aprobadas(alumno, anioActual)} de ${ESTRUCTURA[anioActual].unidades.length} aprobadas` + extra;
+  return `${aprobadas(alumno, anioActual)} de ${ESTRUCTURA[anioActual].unidades.length} aprobadas`;
 }
 
 function celdaUnidad(alumno, unidad, etiquetaAvance) {
@@ -372,7 +359,6 @@ function fila(alumno) {
   eliminar.addEventListener("click", () => {
     if (!confirm(`¿Eliminar a ${alumno.nombre} y todos sus registros?`)) return;
     datos.anios[anioActual] = datos.anios[anioActual].filter((a) => a.id !== alumno.id);
-    borrarResultados(alumno.id, anioActual);
     datos.examenes[anioActual].forEach((ex) => { delete ex.puntos[alumno.id]; });
     guardar();
     pintar();
@@ -440,7 +426,6 @@ function pintar() {
   pintarCuerpo();
   pintarMetricas();
   pintarExamenes();
-  pintarRevisiones();
   pintarPrograma();
 }
 
@@ -498,9 +483,6 @@ async function importar(archivo) {
     const contar = (d) => Object.values(d.anios).reduce((s, l) => s + l.length, 0);
     if (!confirm(`El respaldo tiene ${contar(nuevos)} alumno(s). Reemplazará los ${contar(datos)} actuales. ¿Continuar?`)) return;
     datos = nuevos;
-    if (Array.isArray(crudo.revisiones)) {
-      localStorage.setItem(CLAVE_REVISIONES, JSON.stringify(crudo.revisiones));
-    }
     $("aviso").hidden = true;
     guardar();
     pintar();
@@ -589,7 +571,7 @@ function iniciar() {
   $("filtro").addEventListener("change", pintarCuerpo);
 
   $("btn-json").addEventListener("click", () =>
-    descargar(`matematica-respaldo-${hoy()}.json`, JSON.stringify({ ...datos, revisiones: leerRevisiones() }, null, 2), "application/json"));
+    descargar(`matematica-respaldo-${hoy()}.json`, JSON.stringify(datos, null, 2), "application/json"));
   $("btn-csv").addEventListener("click", () =>
     descargar(`matematica-${hoy()}.csv`, generarCSV(), "text/csv;charset=utf-8"));
   $("btn-importar").addEventListener("click", () => $("archivo").click());
@@ -601,7 +583,7 @@ function iniciar() {
 
   // Si la página está abierta en dos pestañas, evita que una pise los cambios de la otra.
   window.addEventListener("storage", (e) => {
-    if (e.key !== CLAVE && e.key !== CLAVE_REVISIONES) return;
+    if (e.key !== CLAVE) return;
     datos = cargar();
     pintar();
   });

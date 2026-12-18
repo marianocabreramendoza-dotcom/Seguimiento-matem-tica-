@@ -75,7 +75,7 @@ button.principal { padding-inline: 20px; border-radius: 980px; background: var(-
 .aviso { margin: 10px 0 0; padding: 9px 14px; border-radius: 12px; background: var(--superficie); box-shadow: var(--sombra); font-size: 0.85rem; }
 .aviso.error { background: var(--alerta-fondo); color: var(--alerta-texto); }
 
-/* ===== Control segmentado (años y revisiones) ===== */
+/* ===== Control segmentado (años) ===== */
 .pestanas, .vistas {
   display: flex;
   gap: 2px;
@@ -169,27 +169,6 @@ thead th.col-alumno { z-index: 3; }
 .vacio:empty { display: none; }
 footer { margin: 48px var(--margen) 32px; color: var(--suave); font-size: 0.8rem; text-align: center; }
 
-/* ===== Revisiones ===== */
-#vista-revisiones td { text-align: left; }
-.marcas { display: grid; grid-template-columns: repeat(10, 38px); gap: 6px; }
-.marca-pregunta { min-height: 38px; padding: 0; background: var(--fondo); font-variant-numeric: tabular-nums; }
-.marca-pregunta:hover { transform: scale(1.08); }
-.marca-pregunta:active { transform: scale(0.92); }
-.marca-pregunta.bien { background: var(--ok-fondo); color: var(--ok-texto); font-weight: 600; }
-.marca-pregunta.mal { background: var(--alerta-fondo); color: var(--alerta-texto); font-weight: 600; }
-.col-refuerzo { min-width: 220px; max-width: 360px; font-size: 0.85rem; }
-.col-refuerzo summary { margin-bottom: 8px; color: var(--acento); cursor: pointer; }
-.refuerzo { padding: 8px 0; border-top: 1px solid var(--linea); }
-.refuerzo p { margin: 4px 0; }
-.progreso { max-width: 640px; margin-top: 24px; padding: 24px; }
-.progreso select { margin-top: 12px; border-color: transparent; background-color: var(--fondo); }
-.progreso h4 { margin: 18px 0 6px; font-size: 0.95rem; }
-.linea-barra { display: grid; grid-template-columns: 60px 1fr 46px; gap: 10px; align-items: center; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
-.pista { height: 8px; border-radius: 980px; background: var(--relleno); overflow: hidden; }
-.pista div { height: 100%; border-radius: inherit; }
-.pista .propio { background: var(--acento); }
-.pista .curso { background: #c7c7cc; }
-
 /* ===== Programa ===== */
 #buscar-tema { width: 100%; min-height: 46px; background-color: var(--superficie); box-shadow: var(--sombra); }
 .resultados { margin-top: 8px; padding: 6px; }
@@ -234,16 +213,11 @@ footer { margin: 48px var(--margen) 32px; color: var(--suave); font-size: 0.8rem
 }
 
 /* ===== Hoja personalizada (impresión / PDF) ===== */
-#imprimible { display: none; }
 @media print {
   body { background: #fff; }
   .cabecera-fija { position: static; }
   .respaldo, .pestanas, .herramientas, .eliminar { display: none; }
   .contenedor-tabla { max-height: none; overflow: visible; }
-  body:has(#imprimible:not(:empty)) > :not(#imprimible) { display: none; }
-  #imprimible:not(:empty) { display: block; padding: 0 12px; }
-  #imprimible h1 { font-size: 1.4rem; }
-  #imprimible .refuerzo { break-inside: avoid; }
 }
 
 /* ===== Exámenes semanales ===== */
